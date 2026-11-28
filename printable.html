@@ -216,6 +216,14 @@
             width: 28%;
         }
 
+        .blank-ibadah-line {
+            display: inline-block;
+            width: 78%;
+            border-bottom: 1px dotted #94a3b8;
+            height: 14px;
+            vertical-align: bottom;
+        }
+
         .check-box-print {
             display: inline-block;
             width: 20px;
@@ -479,6 +487,19 @@
             </tr>
         `).join('');
 
+        const blankTrackerRows = [1, 2, 3].map(n => `
+            <tr>
+                <td class="col-ibadah">${5 + customIbadahs.length + n}. <span class="blank-ibadah-line"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+            </tr>
+        `).join('');
+
         sheet.innerHTML = `
             <div class="sheet-header">
                 <div>
@@ -586,6 +607,7 @@
                         <td><span class="check-box-print"></span></td>
                     </tr>
                     ${customTrackerRows}
+                    ${blankTrackerRows}
                 </tbody>
             </table>
 

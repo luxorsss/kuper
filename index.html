@@ -1086,6 +1086,14 @@
                 width: 30%;
             }
 
+            .print-blank-line {
+                display: inline-block;
+                width: 76%;
+                border-bottom: 1px dotted #94a3b8;
+                height: 13px;
+                vertical-align: bottom;
+            }
+
             .print-check-box {
                 display: inline-block;
                 width: 18px;
@@ -2259,6 +2267,13 @@
             </tr>
         `).join('');
 
+        const blankRows = [1, 2, 3].map(n => `
+            <tr>
+                <td class="col-ibadah">${5 + customIbadahs.length + n}. <span class="print-blank-line"></span></td>
+                ${[1, 2, 3, 4, 5, 6, 7].map(() => `<td><span class="print-check-box"></span></td>`).join('')}
+            </tr>
+        `).join('');
+
         printEl.innerHTML = `
             <div class="print-header">
                 <div>
@@ -2320,6 +2335,7 @@
                         `;
                     }).join('')}
                     ${customRows}
+                    ${blankRows}
                 </tbody>
             </table>
 
