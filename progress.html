@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Grafik Progres 10 Pekan | KUPER (Kurikulum Persiapan Ramadhan)</title>
+    <meta name="theme-color" content="#065f46">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-subtle: #f1f5f9;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --emerald-deep: #065f46;
+            --emerald: #059669;
+            --emerald-hover: #047857;
+            --emerald-soft: #ecfdf5;
+            --emerald-border: #a7f3d0;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+            --text-light: #475569;
+            --gold-soft: #fffbeb;
+            --gold-border: #fde68a;
+            --gold-text: #92400e;
+            --gold-accent: #d97706;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        html, body {
+            min-height: 100%;
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: env(safe-area-inset-top, 16px) 16px 32px;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-height: 44px;
+            padding: 0.55rem 0.9rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 160ms var(--ease-out), background 160ms ease, border-color 160ms ease;
+        }
+
+        .btn-back:active {
+            transform: scale(0.97);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-back:hover {
+                background: var(--emerald-soft);
+                border-color: var(--emerald-border);
+                color: var(--emerald-deep);
+            }
+        }
+
+        header {
+            margin-bottom: 1.15rem;
+        }
+
+        .basmalah {
+            font-size: 1.05rem;
+            color: var(--emerald-deep);
+            font-family: 'Amiri', 'Traditional Arabic', serif;
+            direction: rtl;
+            margin-bottom: 0.25rem;
+        }
+
+        h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .header-sub {
+            font-size: 0.86rem;
+            color: var(--text-light);
+            margin-top: 0.2rem;
+        }
+
+        /* Overall Ring + Summary Card */
+        .summary-hero {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .ring-wrap {
+            position: relative;
+            width: 78px;
+            height: 78px;
+            flex-shrink: 0;
+        }
+
+        .ring-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--emerald-deep);
+        }
+
+        .summary-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .summary-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-light);
+        }
+
+        .summary-score {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        .summary-meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .progress-bar-track {
+            height: 8px;
+            background: var(--surface-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.55rem;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--emerald);
+            width: 0%;
+            transition: width 260ms var(--ease-out);
+            border-radius: 999px;
+        }
+
+        /* Week Filter Controls */
+        .filter-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .filter-all-btn {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-subtle);
+            color: var(--text-main);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 0.45rem;
+            transition: background 160ms ease, color 160ms ease, transform 160ms var(--ease-out);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.35rem;
+        }
+
+        .filter-btn {
+            min-height: 44px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out);
+        }
+
+        .filter-all-btn:active,
+        .filter-btn:active {
+            transform: scale(0.96);
+        }
+
+        .filter-all-btn.active,
+        .filter-btn.active {
+            background: var(--emerald-deep);
+            border-color: var(--emerald-deep);
+            color: #ffffff;
+        }
+
+        /* Chart Container */
+        .panel-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .panel-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .panel-subtitle {
+            font-size: 0.76rem;
+            color: var(--text-light);
+        }
+
+        .chart-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        .chart-bar-group {
+            cursor: pointer;
+        }
+
+        .chart-bar-group:hover .bar-rect {
+            opacity: 0.85;
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 0.75rem;
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.76rem;
+            color: var(--text-light);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .legend-swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        /* Compact Comparison Table List */
+        .week-rows {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .week-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.75rem 0.5rem;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 140ms ease;
+            min-height: 54px;
+        }
+
+        .week-row:last-child {
+            border-bottom: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .week-row:hover {
+                background: var(--surface-subtle);
+            }
+        }
+
+        .week-row-left {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .week-num-tag {
+            background: var(--surface-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            flex-shrink: 0;
+        }
+
+        .week-num-tag.done {
+            background: var(--emerald-soft);
+            color: var(--emerald-deep);
+            border-color: var(--emerald-border);
+        }
+
+        .week-row-text {
+            min-width: 0;
+        }
+
+        .week-row-theme {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .week-row-sub {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .week-row-right {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .pct-tag {
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 0.2rem 0.5rem;
+            border-radius: var(--radius-sm);
+            background: var(--surface-subtle);
+            color: var(--text-main);
+        }
+
+        .pct-tag.done {
+            background: var(--emerald-deep);
+            color: #ffffff;
+        }
+
+        /* Single Week Detail Breakdown */
+        .amalan-row {
+            margin-bottom: 0.8rem;
+        }
+
+        .amalan-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .amalan-row-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: var(--text-main);
+        }
+
+        .mini-track {
+            height: 8px;
+            background: var(--surface-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .mini-fill {
+            height: 100%;
+            background: var(--emerald);
+            border-radius: 999px;
+        }
+
+        .btn-open-week {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            width: 100%;
+            margin-top: 0.9rem;
+            background: var(--emerald-deep);
+            color: #ffffff;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 160ms ease, transform 160ms var(--ease-out);
+        }
+
+        .btn-open-week:active {
+            transform: scale(0.98);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-open-week:hover {
+                background: var(--emerald-hover);
+            }
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="top-nav">
+        <a href="index.html" class="btn-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Kembali ke Tracker
+        </a>
+    </nav>
+
+    <header>
+        <div class="basmalah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h1>Grafik Progres KUPER</h1>
+        <p class="header-sub">Lihat tren capaian antar pekan dan rincian harian Anda</p>
+    </header>
+
+    <!-- OVERALL 10-WEEK RING + PROGRESS -->
+    <section class="summary-hero">
+        <div class="ring-wrap" id="overallRingWrap">
+            <!-- SVG Ring rendered by JS -->
+        </div>
+        <div class="summary-info">
+            <div class="summary-title">Total Progres 10 Pekan</div>
+            <div class="summary-score" id="totalProgressText">0 / 295 Amalan (0%)</div>
+            <div class="summary-meta" id="totalSummaryMeta">4 amalan harian + 15 hari puasa terprogram</div>
+            <div class="progress-bar-track" aria-label="Progress Bar 10 Pekan">
+                <div class="progress-bar-fill" id="totalProgressBar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEEK FILTER -->
+    <section class="filter-section">
+        <span class="filter-label">Filter Tampilan Pekan</span>
+        <button class="filter-all-btn active" id="filterAllBtn" onclick="setFilter('all')">
+            Semua Pekan (Grafik 1 sampai 10)
+        </button>
+        <div class="filter-grid" id="weekFilterGrid">
+            <!-- Rendered by JS -->
+        </div>
+    </section>
+
+    <!-- DYNAMIC CHART & BREAKDOWN VIEW -->
+    <main id="progressContent">
+        <!-- Rendered by JS -->
+    </main>
+
+    <footer>
+        <p>EduMuslim: Panduan Ibadah Praktis & Shahih.</p>
+        <p style="margin-top: 4px; font-size: 0.72rem;">Data dibaca otomatis dari penyimpanan browser Anda (LocalStorage).</p>
+    </footer>
+</div>
+
+<script>
+    const WEEKS_DATA = [
+        { week: 1, puasaTarget: 1, phase: "Fase 1: Fondasi Ritme & Jam Biologis", theme: "Penguncian Jam Tidur & Audit Awal" },
+        { week: 2, puasaTarget: 1, phase: "Fase 1: Fondasi Ritme & Jam Biologis", theme: "Stabilisasi Melek Fajar" },
+        { week: 3, puasaTarget: 1, phase: "Fase 1: Fondasi Ritme & Jam Biologis", theme: "Peningkatan Shalat Malam Sebelum Tidur" },
+        { week: 4, puasaTarget: 2, phase: "Fase 2: Kapasitas Fisik & Pelunasan Hutang", theme: "Masuk Setengah Juz Tilawah" },
+        { week: 5, puasaTarget: 2, phase: "Fase 2: Kapasitas Fisik & Pelunasan Hutang", theme: "Transisi Bangun di Akhir Malam" },
+        { week: 6, puasaTarget: 2, phase: "Fase 2: Kapasitas Fisik & Pelunasan Hutang", theme: "Pemantapan Tahajud & Target Hutang Tuntas" },
+        { week: 7, puasaTarget: 3, phase: "Fase 3: Puncak Persiapan Standar Ramadhan", theme: "Simulasi 1 Juz & 5 Rakaat Malam" },
+        { week: 8, puasaTarget: 2, phase: "Fase 3: Puncak Persiapan Standar Ramadhan", theme: "Mengunci Ritme Standar Ramadhan" },
+        { week: 9, puasaTarget: 1, phase: "Fase 4: Simulasi Akhir & Simpan Energi", theme: "Penataan Hati & Bebas Hisab" },
+        { week: 10, puasaTarget: 0, phase: "Fase 4: Simulasi Akhir & Simpan Energi", theme: "Tapering & Simpan Tenaga (Baterai Penuh)" }
+    ];
+
+    const DAILY_META = [
+        { key: 'tilawah', name: 'Tilawah', icon: '📖' },
+        { key: 'malam', name: 'Shalat Malam', icon: '🌙' },
+        { key: 'sedekah', name: 'Sedekah', icon: '🪙' },
+        { key: 'dzikir', name: 'Dzikir Harian', icon: '🤲' }
+    ];
+
+    const STORAGE_KEY = 'edumuslim_kurikulum_ramadhan_v2';
+    const CUSTOM_STORAGE_KEY = 'edumuslim_custom_ibadahs_v1';
+
+    let store = {};
+    let customIbadahs = [];
+    let selectedFilter = 'all';
+
+    function initStore() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) store = JSON.parse(raw);
+        } catch (e) {
+            store = {};
+        }
+
+        try {
+            const rawCustom = localStorage.getItem(CUSTOM_STORAGE_KEY);
+            if (rawCustom) customIbadahs = JSON.parse(rawCustom);
+        } catch (e) {
+            customIbadahs = [];
+        }
+    }
+
+    function getKey(weekNum, dayNum, ibadah) {
+        return `w${weekNum}_d${dayNum}_${ibadah}`;
+    }
+
+    function getDailyIbadahList() {
+        return [
+            ...DAILY_META,
+            ...customIbadahs.map(c => ({ key: c.id, name: c.name, icon: c.icon === '✨' || !c.icon ? '📿' : c.icon }))
+        ];
+    }
+
+    function getWeekStats(w) {
+        const dailyList = getDailyIbadahList();
+        const dailyTotal = dailyList.length * 7;
+        let dailyDone = 0;
+
+        for (let d = 1; d <= 7; d++) {
+            dailyList.forEach(item => {
+                if (store[getKey(w.week, d, item.key)]) dailyDone++;
+            });
+        }
+
+        let puasaDone = 0;
+        for (let d = 1; d <= 7; d++) {
+            if (store[getKey(w.week, d, 'puasa')]) puasaDone++;
+        }
+
+        const puasaCounted = Math.min(puasaDone, w.puasaTarget);
+        const done = dailyDone + puasaCounted;
+        const total = dailyTotal + w.puasaTarget;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        return { dailyDone, dailyTotal, puasaDone, puasaCounted, done, total, pct };
+    }
+
+    function buildRingSvg(pct, size = 78) {
+        const r = 31;
+        const c = 2 * Math.PI * r;
+        const offset = c - (pct / 100) * c;
+        const strokeColor = pct === 100 ? '#065f46' : '#059669';
+        return `
+            <svg width="${size}" height="${size}" viewBox="0 0 78 78" aria-hidden="true">
+                <circle cx="39" cy="39" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="8"></circle>
+                <circle cx="39" cy="39" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="8"
+                    stroke-linecap="round"
+                    stroke-dasharray="${c.toFixed(2)}"
+                    stroke-dashoffset="${offset.toFixed(2)}"
+                    transform="rotate(-90 39 39)"></circle>
+            </svg>
+            <div class="ring-label">${pct}%</div>
+        `;
+    }
+
+    function renderOverallSummary() {
+        let totalDone = 0;
+        let totalItems = 0;
+
+        WEEKS_DATA.forEach(w => {
+            const s = getWeekStats(w);
+            totalDone += s.done;
+            totalItems += s.total;
+        });
+
+        const pct = totalItems > 0 ? Math.round((totalDone / totalItems) * 100) : 0;
+        document.getElementById('overallRingWrap').innerHTML = buildRingSvg(pct, 78);
+        document.getElementById('totalProgressText').textContent = `${totalDone} / ${totalItems} Amalan (${pct}%)`;
+        document.getElementById('totalProgressBar').style.width = `${pct}%`;
+
+        const dailyCount = getDailyIbadahList().length;
+        const customSuffix = customIbadahs.length > 0 ? ` (${customIbadahs.length} tambahan)` : '';
+        document.getElementById('totalSummaryMeta').textContent =
+            `${dailyCount} amalan harian${customSuffix} dan 15 hari puasa terprogram`;
+    }
+
+    function renderFilterButtons() {
+        const allBtn = document.getElementById('filterAllBtn');
+        allBtn.className = `filter-all-btn ${selectedFilter === 'all' ? 'active' : ''}`;
+
+        const grid = document.getElementById('weekFilterGrid');
+        grid.innerHTML = WEEKS_DATA.map(w => `
+            <button class="filter-btn ${selectedFilter === w.week ? 'active' : ''}"
+                    onclick="setFilter(${w.week})">
+                Pekan ${w.week}
+            </button>
+        `).join('');
+    }
+
+    function setFilter(val) {
+        selectedFilter = val;
+        renderFilterButtons();
+        renderProgressContent();
+    }
+
+    function renderTenWeekChartSvg(statsList) {
+        const width = 560;
+        const chartHeight = 140;
+        const topPad = 24;
+        const leftPad = 36;
+        const rightPad = 12;
+        const plotWidth = width - leftPad - rightPad;
+        const slotW = plotWidth / 10;
+        const barW = 28;
+
+        const gridLines = [0, 50, 100].map(val => {
+            const y = topPad + chartHeight - (val / 100) * chartHeight;
+            return `
+                <line x1="${leftPad}" y1="${y}" x2="${width - rightPad}" y2="${y}"
+                      stroke="#e2e8f0" stroke-width="1" ${val > 0 ? 'stroke-dasharray="4 3"' : ''}></line>
+                <text x="${leftPad - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#475569" font-weight="600">${val}%</text>
+            `;
+        }).join('');
+
+        const bars = statsList.map((item, idx) => {
+            const xCenter = leftPad + slotW * idx + slotW / 2;
+            const x = xCenter - barW / 2;
+            const barH = item.pct > 0 ? Math.max(6, (item.pct / 100) * chartHeight) : 4;
+            const y = topPad + chartHeight - barH;
+            const fillColor = item.pct === 100 ? '#065f46' : (item.pct > 0 ? '#059669' : '#cbd5e1');
+
+            return `
+                <g class="chart-bar-group" onclick="setFilter(${item.week})" role="button" tabindex="0" aria-label="Buka Pekan ${item.week} (${item.pct}%)">
+                    <rect x="${x}" y="${topPad}" width="${barW}" height="${chartHeight}" rx="4" fill="#f1f5f9"></rect>
+                    <rect class="bar-rect" x="${x}" y="${y}" width="${barW}" height="${barH}" rx="4" fill="${fillColor}"></rect>
+                    <text x="${xCenter}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${item.pct}%</text>
+                    <text x="${xCenter}" y="${topPad + chartHeight + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">P${item.week}</text>
+                </g>
+            `;
+        }).join('');
+
+        return `
+            <svg class="chart-svg" viewBox="0 0 ${width} ${topPad + chartHeight + 28}" role="img" aria-label="Grafik perbandingan progres Pekan 1 sampai 10">
+                ${gridLines}
+                ${bars}
+            </svg>
+        `;
+    }
+
+    function renderSevenDayChartSvg(weekObj, dailyList) {
+        const width = 560;
+        const chartHeight = 120;
+        const topPad = 24;
+        const leftPad = 36;
+        const rightPad = 12;
+        const plotWidth = width - leftPad - rightPad;
+        const slotW = plotWidth / 7;
+        const barW = 34;
+
+        const totalDaily = dailyList.length;
+
+        const gridLines = [0, 50, 100].map(val => {
+            const y = topPad + chartHeight - (val / 100) * chartHeight;
+            return `
+                <line x1="${leftPad}" y1="${y}" x2="${width - rightPad}" y2="${y}"
+                      stroke="#e2e8f0" stroke-width="1" ${val > 0 ? 'stroke-dasharray="4 3"' : ''}></line>
+                <text x="${leftPad - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#475569" font-weight="600">${val}%</text>
+            `;
+        }).join('');
+
+        const bars = [1, 2, 3, 4, 5, 6, 7].map((d, idx) => {
+            let done = 0;
+            dailyList.forEach(item => {
+                if (store[getKey(weekObj.week, d, item.key)]) done++;
+            });
+            const fasted = !!store[getKey(weekObj.week, d, 'puasa')];
+            const pct = totalDaily > 0 ? Math.round((done / totalDaily) * 100) : 0;
+
+            const xCenter = leftPad + slotW * idx + slotW / 2;
+            const x = xCenter - barW / 2;
+            const barH = pct > 0 ? Math.max(6, (pct / 100) * chartHeight) : 4;
+            const y = topPad + chartHeight - barH;
+            const fillColor = pct === 100 ? '#065f46' : (pct > 0 ? '#059669' : '#cbd5e1');
+
+            return `
+                <g>
+                    <rect x="${x}" y="${topPad}" width="${barW}" height="${chartHeight}" rx="4" fill="#f1f5f9"></rect>
+                    <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="4" fill="${fillColor}"></rect>
+                    <text x="${xCenter}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${done}/${totalDaily}</text>
+                    <text x="${xCenter}" y="${topPad + chartHeight + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Hari ${d}</text>
+                    ${fasted ? `<text x="${xCenter}" y="${topPad + chartHeight + 34}" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Puasa ✓</text>` : ''}
+                </g>
+            `;
+        }).join('');
+
+        return `
+            <svg class="chart-svg" viewBox="0 0 ${width} ${topPad + chartHeight + 42}" role="img" aria-label="Grafik harian Pekan ${weekObj.week}">
+                ${gridLines}
+                ${bars}
+            </svg>
+        `;
+    }
+
+    function renderProgressContent() {
+        const container = document.getElementById('progressContent');
+
+        if (selectedFilter === 'all') {
+            const statsList = WEEKS_DATA.map(w => ({ ...w, ...getWeekStats(w) }));
+            const chartSvg = renderTenWeekChartSvg(statsList);
+
+            const rowsHtml = statsList.map(s => {
+                const isDone = s.pct === 100;
+                const puasaLabel = s.puasaTarget > 0
+                    ? `Puasa ${s.puasaDone}/${s.puasaTarget}x`
+                    : 'Istirahat Puasa';
+                return `
+                    <div class="week-row" onclick="setFilter(${s.week})">
+                        <div class="week-row-left">
+                            <span class="week-num-tag ${isDone ? 'done' : ''}">Pekan ${s.week}</span>
+                            <div class="week-row-text">
+                                <div class="week-row-theme">${s.theme}</div>
+                                <div class="week-row-sub">Harian ${s.dailyDone}/${s.dailyTotal} • ${puasaLabel}</div>
+                            </div>
+                        </div>
+                        <div class="week-row-right">
+                            <span class="pct-tag ${isDone ? 'done' : ''}">${s.pct}%</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Grafik Perbandingan 10 Pekan</h2>
+                        <span class="panel-subtitle">Ketuk batang untuk detail</span>
+                    </div>
+                    ${chartSvg}
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-swatch" style="background: #065f46;"></span> 100% Tuntas</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background: #059669;"></span> Sedang Berjalan</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background: #cbd5e1;"></span> Belum Mulai</span>
+                    </div>
+                </section>
+
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Daftar Ringkas Antar Pekan</h2>
+                        <span class="panel-subtitle">Pekan 1 sampai 10</span>
+                    </div>
+                    <div class="week-rows">
+                        ${rowsHtml}
+                    </div>
+                </section>
+            `;
+            return;
+        }
+
+        const w = WEEKS_DATA.find(x => x.week === selectedFilter);
+        if (!w) return;
+
+        const s = getWeekStats(w);
+        const dailyList = getDailyIbadahList();
+        const dayChartSvg = renderSevenDayChartSvg(w, dailyList);
+
+        const amalanBreakdownHtml = dailyList.map(item => {
+            let count = 0;
+            for (let d = 1; d <= 7; d++) {
+                if (store[getKey(w.week, d, item.key)]) count++;
+            }
+            const itemPct = Math.round((count / 7) * 100);
+            return `
+                <div class="amalan-row">
+                    <div class="amalan-row-top">
+                        <span>${item.icon} ${item.name}</span>
+                        <span>${count} / 7 hari (${itemPct}%)</span>
+                    </div>
+                    <div class="mini-track">
+                        <div class="mini-fill" style="width: ${itemPct}%"></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const puasaPct = w.puasaTarget > 0
+            ? Math.min(100, Math.round((s.puasaDone / w.puasaTarget) * 100))
+            : 100;
+        const puasaScoreText = w.puasaTarget > 0
+            ? `${s.puasaDone} / ${w.puasaTarget} hari (${puasaPct}%)`
+            : 'Istirahat jelang Ramadhan';
+
+        container.innerHTML = `
+            <section class="panel-card">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="ring-wrap">
+                        ${buildRingSvg(s.pct, 78)}
+                    </div>
+                    <div style="flex: 1; min-width: 0;">
+                        <div class="summary-title">${w.phase}</div>
+                        <div style="font-size: 1.08rem; font-weight: 800; color: var(--text-main); line-height: 1.3;">Pekan ${w.week}: ${w.theme}</div>
+                        <div class="summary-meta">${s.done} dari ${s.total} target amalan pekan ini selesai</div>
+                    </div>
+                </div>
+                <a href="index.html?week=${w.week}" class="btn-open-week">
+                    Buka Pekan ${w.week} di Tracker Harian
+                </a>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">Grafik Harian Pekan ${w.week}</h2>
+                    <span class="panel-subtitle">Hari 1 sampai 7</span>
+                </div>
+                ${dayChartSvg}
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">Rincian Per Amalan</h2>
+                    <span class="panel-subtitle">Pekan ${w.week}</span>
+                </div>
+                ${amalanBreakdownHtml}
+                <div class="amalan-row">
+                    <div class="amalan-row-top">
+                        <span>🥛 Puasa</span>
+                        <span>${puasaScoreText}</span>
+                    </div>
+                    <div class="mini-track">
+                        <div class="mini-fill" style="width: ${puasaPct}%"></div>
+                    </div>
+                </div>
+            </section>
+        `;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        initStore();
+        renderOverallSummary();
+        renderFilterButtons();
+        renderProgressContent();
+    });
+</script>
+
+</body>
+</html>

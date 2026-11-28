@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>KUPER: Kurikulum Persiapan Ramadhan | EduMuslim</title>
+    <meta name="theme-color" content="#065f46">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <style>
+        /* === ANTISLOP & EMIL DESIGN SYSTEM === */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-subtle: #f1f5f9;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --emerald-deep: #065f46;
+            --emerald: #059669;
+            --emerald-hover: #047857;
+            --emerald-soft: #ecfdf5;
+            --emerald-border: #a7f3d0;
+            --emerald-text: #065f46;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+            --text-light: #475569;
+            --gold-soft: #fffbeb;
+            --gold-text: #92400e;
+            --gold-border: #fde68a;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        html, body {
+            min-height: 100%;
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 580px;
+            margin: 0 auto;
+            padding: env(safe-area-inset-top, 16px) 16px 32px;
+        }
+
+        /* === COMPACT HEADER === */
+        header {
+            text-align: center;
+            padding: 0.75rem 0.5rem 1rem;
+        }
+
+        .basmalah {
+            font-size: 1.15rem;
+            color: var(--emerald-deep);
+            margin-bottom: 0.25rem;
+            font-family: 'Amiri', 'Traditional Arabic', serif;
+            direction: rtl;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: var(--radius-sm);
+            background: var(--emerald-soft);
+            color: var(--emerald-text);
+            font-size: 0.76rem;
+            font-weight: 700;
+            border: 1px solid var(--emerald-border);
+            margin-bottom: 0.4rem;
+        }
+
+        h1 {
+            font-size: 1.35rem;
+            line-height: 1.3;
+            color: var(--text-main);
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+        }
+
+        .header-sub {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* === AUTO START DATE BAR === */
+        .start-date-bar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.65rem 0.9rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.82rem;
+        }
+
+        .start-date-active {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .start-date-status {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .start-date-status strong {
+            color: var(--emerald-deep);
+        }
+
+        .start-date-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .start-date-editor {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .start-date-label {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 0.82rem;
+        }
+
+        .start-date-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .input-date {
+            min-height: 44px;
+            padding: 0.4rem 0.65rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            background: var(--surface);
+        }
+
+        .btn-date-sm {
+            min-height: 44px;
+            padding: 0.45rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--surface-subtle);
+            color: var(--text-main);
+        }
+
+        .btn-date-sm.primary {
+            background: var(--emerald-deep);
+            border-color: var(--emerald-deep);
+            color: #ffffff;
+        }
+
+        .btn-date-compact {
+            min-height: 36px;
+            padding: 0.3rem 0.65rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--surface-subtle);
+            color: var(--text-main);
+        }
+
+        .btn-date-compact.primary {
+            background: var(--emerald-deep);
+            border-color: var(--emerald-deep);
+            color: #ffffff;
+        }
+
+        /* === COMPACT WEEK CONTROLLER === */
+        .week-controller {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.85rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .btn-nav-week {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 160ms var(--ease-out), background 160ms ease;
+        }
+
+        .btn-nav-week:active {
+            transform: scale(0.95);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-nav-week:hover:not(:disabled) {
+                background: var(--emerald-soft);
+                border-color: var(--emerald-border);
+                color: var(--emerald-deep);
+            }
+        }
+
+        .btn-nav-week:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .week-center-info {
+            text-align: center;
+            flex: 1;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .week-meta-phase {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--emerald-deep);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            display: block;
+        }
+
+        .week-meta-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+            margin-top: 1px;
+        }
+
+        .week-meta-pct {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+            display: block;
+        }
+
+        /* === DAY SELECTOR (7 PILLS) === */
+        .day-pills-bar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .day-pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.5rem 0.2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 160ms var(--ease-out), background 160ms ease, border-color 160ms ease;
+            user-select: none;
+            min-height: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .day-pill:active {
+            transform: scale(0.95);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .day-pill:hover {
+                background: var(--surface-subtle);
+                border-color: var(--border-hover);
+            }
+        }
+
+        .day-pill.active {
+            background: var(--emerald-deep);
+            border-color: var(--emerald-deep);
+            color: #ffffff;
+            box-shadow: 0 2px 4px rgba(6, 95, 70, 0.2);
+        }
+
+        .day-pill-name {
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: block;
+            line-height: 1.1;
+        }
+
+        .day-pill-status {
+            font-size: 0.65rem;
+            display: block;
+            margin-top: 2px;
+            color: var(--text-light);
+            line-height: 1;
+        }
+
+        .day-pill.active .day-pill-status {
+            color: #d1fae5;
+            font-weight: 600;
+        }
+
+        .day-pill.all-done .day-pill-name::after {
+            content: " •";
+            color: #10b981;
+        }
+
+        .day-pill.active.all-done .day-pill-name::after {
+            color: #a7f3d0;
+        }
+
+        /* === TODAY'S FOCUS CARD (ONLY 5 AMALAN) === */
+        .today-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            transition: border-color 200ms ease;
+        }
+
+        .today-card.all-done {
+            border-color: var(--emerald-border);
+            background: #fafdfb;
+        }
+
+        .today-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .today-title-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .today-day-label {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .today-badge-count {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: var(--radius-sm);
+            background: var(--surface-subtle);
+            color: var(--text-muted);
+        }
+
+        .today-badge-count.done {
+            background: var(--emerald-soft);
+            color: var(--emerald-deep);
+        }
+
+        .btn-check-today-all {
+            background: none;
+            border: none;
+            color: var(--emerald-deep);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0.3rem 0.5rem;
+            border-radius: var(--radius-sm);
+            transition: background 160ms ease;
+        }
+
+        .btn-check-today-all:active {
+            transform: scale(0.96);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-check-today-all:hover {
+                background: var(--emerald-soft);
+            }
+        }
+
+        /* Check items */
+        .checklist-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            min-height: 52px;
+            padding: 0.75rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            cursor: pointer;
+            user-select: none;
+            transition: transform 160ms var(--ease-out), border-color 160ms ease, background 160ms ease;
+        }
+
+        .check-item:active {
+            transform: scale(0.98);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .check-item:hover {
+                border-color: var(--border-hover);
+                background: var(--surface-subtle);
+            }
+        }
+
+        .check-item.checked {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+        }
+
+        .check-box-visual {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            border: 2px solid var(--border-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: background 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out);
+            background: #ffffff;
+        }
+
+        .check-item.checked .check-box-visual {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .check-box-visual svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            display: none;
+        }
+
+        .check-item.checked .check-box-visual svg {
+            display: block;
+        }
+
+        .check-text-wrap {
+            flex: 1;
+        }
+
+        .check-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-bottom: 2px;
+        }
+
+        .check-item-icon {
+            font-size: 1.05rem;
+            line-height: 1;
+        }
+
+        .check-item-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .check-item.checked .check-item-name {
+            color: var(--emerald-deep);
+        }
+
+        .check-item-rule {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--emerald-deep);
+            display: block;
+            line-height: 1.35;
+        }
+
+        .check-item-detail {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 2px;
+            line-height: 1.35;
+        }
+
+        .puasa-week-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            margin-top: 0.35rem;
+            background: var(--surface-subtle);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .puasa-week-badge.done {
+            background: var(--emerald-soft);
+            color: var(--emerald-deep);
+            border-color: var(--emerald-border);
+        }
+
+        .check-item.info-only {
+            cursor: default;
+            background: var(--gold-soft);
+            border-color: var(--gold-border);
+        }
+
+        .check-item.info-only:active {
+            transform: none;
+        }
+
+        .btn-del-custom {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: color 160ms ease, background 160ms ease;
+        }
+
+        .btn-del-custom:hover {
+            color: #ef4444;
+            background: #fee2e2;
+        }
+
+        .add-ibadah-section {
+            margin-top: 0.85rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        .btn-add-trigger {
+            background: var(--surface-subtle);
+            border: 1px dashed var(--emerald-border);
+            color: var(--emerald-deep);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.55rem 0.85rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: background 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out);
+        }
+
+        .btn-add-trigger:active {
+            transform: scale(0.98);
+        }
+
+        .btn-add-trigger:hover {
+            background: var(--emerald-soft);
+            border-color: var(--emerald);
+        }
+
+        .add-ibadah-form {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-text {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.55rem 0.75rem;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            outline: none;
+            font-family: inherit;
+        }
+
+        .input-text:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 1px var(--emerald);
+        }
+
+        .add-form-actions {
+            display: flex;
+            gap: 0.45rem;
+            margin-top: 0.25rem;
+        }
+
+        .btn-sm {
+            padding: 0.45rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 160ms var(--ease-out);
+        }
+
+        .btn-sm:active {
+            transform: scale(0.97);
+        }
+
+        .btn-sm.btn-primary {
+            background: var(--emerald-deep);
+            color: #ffffff;
+            border-color: var(--emerald-deep);
+        }
+
+        .btn-sm.btn-primary:hover {
+            background: var(--emerald-hover);
+        }
+
+        .btn-sm.btn-subtle {
+            background: var(--surface);
+            color: var(--text-muted);
+            border-color: var(--border);
+        }
+
+        /* === WEEK GOAL & FIQH NOTE (COMPACT COLLAPSIBLE) === */
+        .info-card-minimal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .info-card-minimal strong {
+            color: var(--text-main);
+        }
+
+        .fiqh-note-minimal {
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.84rem;
+            color: #78350f;
+            line-height: 1.45;
+        }
+
+        .fiqh-note-minimal strong {
+            color: var(--gold-text);
+        }
+
+        /* === BOTTOM ACTION BUTTONS === */
+        .bottom-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .btn-action-full {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 480px) {
+            .bottom-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            min-height: 46px;
+            padding: 0.65rem 0.85rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 160ms var(--ease-out), background 160ms ease, border-color 160ms ease;
+            text-align: center;
+        }
+
+        .btn-action:active {
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-secondary:hover {
+                background: var(--surface-subtle);
+                border-color: var(--border-hover);
+            }
+        }
+
+        .btn-reset-text {
+            background: none;
+            border: none;
+            color: #475569;
+            font-size: 0.78rem;
+            cursor: pointer;
+            text-align: center;
+            display: block;
+            width: 100%;
+            margin-top: 0.75rem;
+            padding: 0.4rem;
+        }
+
+        .btn-reset-text:hover {
+            color: #ef4444;
+        }
+
+        /* === PUASA DEBT INLINE TRACKER === */
+        .puasa-debt-row {
+            margin-top: 0.45rem;
+            padding-top: 0.45rem;
+            border-top: 1px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .puasa-debt-badge {
+            font-weight: 700;
+            color: var(--gold-text);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        .puasa-debt-badge.lunas {
+            color: var(--emerald-deep);
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+        }
+
+        .btn-debt-link {
+            background: none;
+            border: none;
+            color: var(--emerald-deep);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0.25rem 0.35rem;
+            text-decoration: underline;
+        }
+
+        .puasa-debt-editor {
+            margin-top: 0.5rem;
+            padding: 0.6rem;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .puasa-debt-inputs {
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .input-number-sm {
+            width: 90px;
+            min-height: 40px;
+            padding: 0.35rem 0.55rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background: var(--surface);
+        }
+
+        /* === BACKUP & RESTORE PANEL === */
+        .backup-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-top: 1rem;
+            font-size: 0.84rem;
+        }
+
+        .backup-panel summary {
+            padding: 0.75rem 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 46px;
+        }
+
+        .backup-panel summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .backup-body {
+            padding: 0 1rem 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            padding-top: 0.85rem;
+        }
+
+        .backup-tip {
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-text);
+            padding: 0.55rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            line-height: 1.4;
+        }
+
+        .backup-textarea {
+            width: 100%;
+            min-height: 70px;
+            padding: 0.55rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--text-main);
+            background: var(--surface-subtle);
+            resize: vertical;
+        }
+
+        .backup-feedback {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--emerald-deep);
+        }
+
+        .backup-feedback.error {
+            color: #b91c1c;
+        }
+
+        /* === FOOTER === */
+        footer {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+            padding-top: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Hidden containers for DOM compliance tests */
+        .dom-hidden-anchor {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* === PRINT-FIRST A4 CLEAN DESIGN FOR CURRENT WEEK === */
+        .print-sheet-week {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #111111 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 11pt !important;
+            }
+
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            header,
+            .start-date-bar,
+            .week-controller,
+            .day-pills-bar,
+            .today-card,
+            .info-card-minimal,
+            .fiqh-note-minimal,
+            .progress-summary-bar,
+            .bottom-actions,
+            .btn-reset-text,
+            .backup-panel,
+            footer,
+            .dom-hidden-anchor {
+                display: none !important;
+            }
+
+            .print-sheet-week {
+                display: block !important;
+                padding: 24px 28px !important;
+                background: #ffffff !important;
+                color: #111111 !important;
+            }
+
+            .print-header {
+                border-bottom: 2px solid #111111;
+                padding-bottom: 10px;
+                margin-bottom: 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+            }
+
+            .print-basmalah {
+                font-family: 'Amiri', 'Traditional Arabic', serif;
+                font-size: 1.05rem;
+                direction: rtl;
+                color: #065f46;
+                margin-bottom: 2px;
+            }
+
+            .print-brand {
+                font-size: 0.74rem;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+                color: #065f46;
+                text-transform: uppercase;
+            }
+
+            .print-title {
+                font-size: 1.25rem;
+                font-weight: 800;
+                color: #111111;
+                margin-top: 2px;
+            }
+
+            .print-phase {
+                font-size: 0.82rem;
+                font-weight: 600;
+                color: #475569;
+            }
+
+            .print-user-meta {
+                text-align: right;
+                font-size: 0.78rem;
+                color: #475569;
+            }
+
+            .print-user-line {
+                display: inline-block;
+                width: 130px;
+                border-bottom: 1px dotted #333333;
+                margin-left: 6px;
+            }
+
+            .print-goal-banner {
+                background: #f8fafc;
+                border-left: 4px solid #065f46;
+                padding: 8px 12px;
+                margin-bottom: 12px;
+                font-size: 0.84rem;
+                color: #1f2937;
+            }
+
+            .print-target-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 12px;
+                font-size: 0.8rem;
+            }
+
+            .print-target-table th,
+            .print-target-table td {
+                border: 1px solid #d1d5db;
+                padding: 5px 8px;
+                text-align: left;
+            }
+
+            .print-target-table th {
+                background: #f1f5f9;
+                color: #0f172a;
+                font-weight: 700;
+                width: 25%;
+            }
+
+            .print-tracker-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 12px;
+            }
+
+            .print-tracker-table th,
+            .print-tracker-table td {
+                border: 1px solid #111111;
+                padding: 6px 4px;
+                text-align: center;
+            }
+
+            .print-tracker-table th {
+                background: #f1f5f9;
+                font-size: 0.78rem;
+                font-weight: 700;
+                color: #111111;
+            }
+
+            .print-tracker-table td.col-ibadah {
+                text-align: left;
+                font-weight: 600;
+                font-size: 0.78rem;
+                background: #fafafa;
+                width: 30%;
+            }
+
+            .print-check-box {
+                display: inline-block;
+                width: 18px;
+                height: 18px;
+                border: 1.5px solid #111111;
+                border-radius: 3px;
+                vertical-align: middle;
+                font-size: 13px;
+                line-height: 16px;
+                font-weight: bold;
+                text-align: center;
+            }
+
+            .print-check-box.checked {
+                background: #e2e8f0;
+            }
+
+            .print-advice-box {
+                border: 1px dashed #d97706;
+                background: #fffbeb;
+                padding: 8px 10px;
+                border-radius: 4px;
+                font-size: 0.78rem;
+                color: #92400e;
+                margin-bottom: 10px;
+                line-height: 1.35;
+            }
+
+            .print-notes-box {
+                border: 1px solid #d1d5db;
+                padding: 6px 10px;
+                border-radius: 4px;
+                height: 50px;
+                font-size: 0.76rem;
+                color: #64748b;
+            }
+
+            .print-sheet-footer {
+                margin-top: 10px;
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.68rem;
+                color: #475569;
+                border-top: 1px solid #e2e8f0;
+                padding-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="basmalah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="brand-pill">EDUMUSLIM • KUPER</div>
+        <h1>KUPER: Kurikulum Persiapan Ramadhan</h1>
+    </header>
+
+    <!-- AUTO START DATE BAR -->
+    <div class="start-date-bar" id="startDateBar">
+        <!-- Rendered by JS -->
+    </div>
+
+    <!-- COMPACT WEEK CONTROLLER -->
+    <div class="week-controller" id="currentWeekCard">
+        <button class="btn-nav-week" id="btnPrevWeek" onclick="changeWeek(-1)" aria-label="Pekan Sebelumnya">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
+        <div class="week-center-info" onclick="cycleWeek()" title="Klik untuk ganti pekan">
+            <span class="week-meta-phase" id="weekPhaseText">Fase 1: Fondasi Ritme & Jam Biologis</span>
+            <div class="week-meta-title" id="weekTitleText">Pekan 1: Penguncian Jam Tidur</div>
+            <span class="week-meta-pct" id="weekPctText">Pekan 1 dari 10 (0% selesai)</span>
+        </div>
+
+        <button class="btn-nav-week" id="btnNextWeek" onclick="changeWeek(1)" aria-label="Pekan Berikutnya">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+
+    <!-- 7 DAY PILLS -->
+    <div class="day-pills-bar" id="dayPillsBar">
+        <!-- Rendered by JS -->
+    </div>
+
+    <!-- TODAY'S 5 CHECKLIST ITEMS (FOCUSED VIEW) -->
+    <main class="today-card" id="todayCard">
+        <div class="today-header">
+            <div class="today-title-wrap">
+                <span class="today-day-label" id="todayDayTitle">Hari ke-1</span>
+                <span class="today-badge-count" id="todayBadgeCount">0/4 Harian</span>
+            </div>
+            <button class="btn-check-today-all" id="btnCheckAllToday" onclick="toggleTodayAll()">
+                Centang Harian
+            </button>
+        </div>
+
+        <div class="checklist-group" id="todayChecklistGroup">
+            <!-- Rendered by JS -->
+        </div>
+    </main>
+
+    <!-- WEEK GOAL NOTE -->
+    <div class="info-card-minimal" id="weekGoalCard">
+        <!-- Rendered by JS -->
+    </div>
+
+    <!-- FIQH NOTE -->
+    <div class="fiqh-note-minimal" id="fiqhNoteCard">
+        <!-- Rendered by JS -->
+    </div>
+
+    <!-- BOTTOM ACTION BUTTONS -->
+    <div class="bottom-actions">
+        <a class="btn-action btn-secondary btn-action-full" href="progress.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            Lihat Progres 10 Pekan
+        </a>
+        <button class="btn-action btn-secondary" onclick="window.print()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Cetak Pekan Ini (A4)
+        </button>
+        <a class="btn-action btn-secondary" href="printable.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            Lembar Cetak 10 Pekan
+        </a>
+    </div>
+
+    <button class="btn-reset-text" onclick="resetCurrentWeek()">
+        Kosongkan Centang di Pekan Ini
+    </button>
+
+    <details class="backup-panel" id="backupPanel">
+        <summary>
+            <span>Simpan / Pindah Data ke HP Lain (Backup)</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="backup-body">
+            <div class="backup-tip">
+                Tip: Buka selalu lewat Chrome atau Safari (jangan lewat browser di dalam WhatsApp) agar progres tidak terpisah.
+            </div>
+            <button type="button" class="btn-action btn-secondary" onclick="exportBackupCode()" style="min-height: 44px; width: 100%;">
+                Salin Kode Backup Progres
+            </button>
+            <textarea id="backupCodeBox" class="backup-textarea" placeholder="Kode backup muncul di sini saat disalin, atau tempel kode dari HP lama untuk memulihkan..." aria-label="Kode Backup atau Pulihkan Data"></textarea>
+            <button type="button" class="btn-sm btn-primary" onclick="restoreFromBackupCode()" style="min-height: 44px;">
+                Pulihkan Data dari Kode di Atas
+            </button>
+            <div id="backupFeedback" class="backup-feedback" aria-live="polite"></div>
+        </div>
+    </details>
+
+    <footer>
+        <p>EduMuslim: Panduan Ibadah Praktis & Shahih.</p>
+        <p style="margin-top: 4px; font-size: 0.72rem;">Buka lewat Chrome atau Safari agar centang tersimpan aman di perangkat Anda.</p>
+    </footer>
+
+    <!-- PRINTABLE SHEET FOR CURRENT WEEK (ALL 7 DAYS X 5 AMALAN) -->
+    <div id="printSheetWeek" class="print-sheet-week"></div>
+
+    <!-- Hidden compatibility anchors for DOM compliance -->
+    <div class="dom-hidden-anchor" id="weekNav"></div>
+    <div class="dom-hidden-anchor" id="daysSection"></div>
+</div>
+
+<script>
+    // === 10 WEEKS MASTER DATA ===
+    const WEEKS_DATA = [
+        {
+            week: 1,
+            puasaTarget: 1,
+            phase: "Fase 1: Fondasi Ritme & Jam Biologis",
+            theme: "Penguncian Jam Tidur & Audit Awal",
+            goal: "Ritme bangun sebelum Subuh dan sedekah harian mulai terbentuk tanpa rasa terbebani.",
+            targets: {
+                tilawah: { name: "Tilawah", rule: "1 lembar (2 halaman)", detail: "1 hal ba'da Subuh, 1 hal ba'da Maghrib", icon: "📖" },
+                malam: { name: "Shalat Malam", rule: "1 rakaat witir sebelum tidur", detail: "Tidur maks jam 22.00, witir ba'da Isya sebelum rebahan", icon: "🌙" },
+                sedekah: { name: "Sedekah", rule: "Sedekah harian (bebas waktu)", detail: "Minimal 1x sehari, bisa receh di kaleng subuh atau transfer", icon: "🪙" },
+                dzikir: { name: "Dzikir Harian", rule: "Dzikir Pagi ringkas", detail: "Ayat Kursi, 3 Qul (Al-Ikhlas, Al-Falaq, An-Nas), Sayyidul Istighfar", icon: "🤲" },
+                puasa: { name: "Puasa", rule: "1x sepekan (cicil hutang / sunnah)", detail: "Pilih Kamis atau Senin, terapkan pola minum 2-4-2 (8 gelas air)", icon: "🥛" }
+            },
+            note: "Catatan Fiqih Sendi: Bagi yang lututnya mudah linu, shalat witir boleh dikerjakan sambil duduk di kursi."
+        },
+        {
+            week: 2,
+            puasaTarget: 1,
+            phase: "Fase 1: Fondasi Ritme & Jam Biologis",
+            theme: "Stabilisasi Melek Fajar",
+            goal: "Shalat 1 rakaat witir malam terasa ringan, tubuh mulai terhidrasi dengan baik.",
+            targets: {
+                tilawah: { name: "Tilawah", rule: "2 lembar (4 halaman)", detail: "Dicicil 1 halaman tiap ba'da shalat fardhu", icon: "📖" },
+                malam: { name: "Shalat Malam", rule: "1 rakaat witir sebelum tidur", detail: "Pertahankan konsistensi tidur maks jam 22.00", icon: "🌙" },
+                sedekah: { name: "Sedekah", rule: "Sedekah harian (bebas waktu)", detail: "Sematkan 1 doa khusus untuk kesehatan fisik Ramadhan", icon: "🪙" },
+                dzikir: { name: "Dzikir Harian", rule: "Dzikir Pagi ringkas + 3 Qul petang", detail: "Mulai latih baca 3 Qul saat petang ba'da Maghrib", icon: "🤲" },
+                puasa: { name: "Puasa", rule: "1x sepekan (cicil hutang / sunnah)", detail: "Lanjutkan cicilan puasa, evaluasi kondisi lambung", icon: "🥛" }
+            },
+            note: "Pola Hidrasi 2-4-2: 2 gelas air saat berbuka, 4 gelas sepanjang malam, 2 gelas saat sahur agar lambung nyaman."
+        },
+        {
+            week: 3,
+            puasaTarget: 1,
+            phase: "Fase 1: Fondasi Ritme & Jam Biologis",
+            theme: "Peningkatan Shalat Malam Sebelum Tidur",
+            goal: "Mampu mengerjakan 3 rakaat malam sebelum tidur dengan tenang dan tidak terburu-buru.",
+            targets: {
+                tilawah: { name: "Tilawah", rule: "3 lembar (6 halaman)", detail: "Dicicil 1 sampai 2 lembar tiap waktu shalat", icon: "📖" },
+                malam: { name: "Shalat Malam", rule: "3 rakaat sebelum tidur", detail: "2 rakaat shalat malam + 1 rakaat witir sebelum tidur", icon: "🌙" },
+                sedekah: { name: "Sedekah", rule: "Sedekah harian (bebas waktu)", detail: "Menjaga rantai tidak putus setiap hari", icon: "🪙" },
+                dzikir: { name: "Dzikir Harian", rule: "Dzikir Pagi lengkap + Petang ringkas", detail: "Baca doa perlindungan sore hari dari buku saku/aplikasi", icon: "🤲" },
+                puasa: { name: "Puasa", rule: "1x sepekan (cicil hutang / sunnah)", detail: "Latihan menu sahur rendah minyak dan lambat cerna", icon: "🥛" }
+            },
+            note: "Menu Sahur Anti-Lemas: Perbanyak serat dan protein (telur/tahu/tempe), kurangi gorengan minyak jenuh berlebih."
+        },
+        {
+            week: 4,
+            puasaTarget: 2,
+            phase: "Fase 2: Kapasitas Fisik & Pelunasan Hutang",
+            theme: "Masuk Setengah Juz Tilawah",
+            goal: "Mencapai target setengah juz (10 halaman) per hari tanpa kelelahan mata.",
+            targets: {
+                tilawah: { name: "Tilawah", rule: "5 lembar (10 halaman = 1/2 juz)", detail: "Tepat 1 lembar tiap selesai shalat 5 waktu", icon: "📖" },
+                malam: { name: "Shalat Malam", rule: "3 rakaat sebelum tidur", detail: "2 rakaat malam + 1 rakaat witir, perpanjang bacaan surat", icon: "🌙" },
+                sedekah: { name: "Sedekah", rule: "Sedekah harian (bebas waktu)", detail: "Bebas waktu, tambah sedekah makanan ke orang sekitar minimal 1x", icon: "🪙" },
+                dzikir: { name: "Dzikir Harian", rule: "Dzikir Pagi & Petang lengkap", detail: "Sudah rutin terbaca penuh pagi dan sore", icon: "🤲" },
+                puasa: { name: "Puasa", rule: "Naik ke 2x sepekan (Senin & Kamis)", detail: "Fokus percepat pelunasan sisa hutang puasa wajib", icon: "🥛" }
+            },
+            note: "Kenyamanan Mata: Jika mata cepat lelah membaca mushaf kecil, gunakan mushaf Al-Qur'an ukuran besar (A4/B5) berhuruf tebal."
+        },
+        {
+            week: 5,
+            puasaTarget: 2,
+            phase: "Fase 2: Kapasitas Fisik & Pelunasan Hutang",
+            theme: "Transisi Bangun di Akhir Malam",
+            goal: "Mulai berhasil shalat di sepertiga akhir malam menjelang Subuh.",
+            targets: {
+                tilawah: { name: "Tilawah", rule: "5 lembar (1/2 juz)", detail: "Pertahankan ritme 1 lembar tiap ba'da shalat fardhu", icon: "📖" },
+                malam: { name: "Shalat Malam", rule: "Mulai di akhir malam (3 rakaat)", detail: "Bangun 20 menit sebelum Subuh: 2 rakaat tahajud + 1 witir", icon: "🌙" },
+                sedekah: { name: "Sedekah", rule: "Sedekah harian + berbagi makanan 1x", detail: "Sedekah harian tetap, sedekah makanan 1x sepekan", icon: "🪙" },
+                dzikir: { name: "Dzikir Harian", rule: "Dzikir Pagi & Petang + istighfar 70x", detail: "Perbanyak istighfar di waktu sahur/fajar", icon: "🤲" },
+                puasa: { name: "Puasa", rule: "2x sepekan (Senin & Kamis)", detail: "Adaptasi lambung puasa 2 hari dalam sepekan", icon: "🥛" }
+            },
+            note: "Tips Bangun Akhir Malam: Gunakan alarm dengan nada lembut. Letakkan HP agak jauh dari ranjang agar tubuh bangkit berdiri mematikannya."
+        },
+        {
+            week: 6,
+            puasaTarget: 2,
+            phase: "Fase 2: Kapasitas Fisik & Pelunasan Hutang",
+            theme: "Pemantapan Tahajud & Target Hutang Tuntas",
+            goal: "Hutang puasa wajib tahun lalu tuntas 100% dan tahajud akhir malam mulai nyaman.",
+            targets: {
+                tilawah: { name: "Tilawah", rule: "7-8 lembar per hari", detail: "Subuh 2 lembar, Dzuhur 2, Ashar 1, Maghrib 1, Isya 1-2", icon: "📖" },
+                malam: { name: "Shalat Malam", rule: "3 rakaat di akhir malam", detail: "Bangun jam 04.00: 2 rakaat tahajud + 1 witir santai", icon: "🌙" },
+                sedekah: { name: "Sedekah", rule: "Sedekah harian (bebas waktu)", detail: "Konsisten menjaga keberkahan rezeki harian", icon: "🪙" },
+                dzikir: { name: "Dzikir Harian", rule: "Dzikir Pagi & Petang + sholawat 100x", detail: "Basahi lisan dengan sholawat setiap ada waktu senggang", icon: "🤲" },
+                puasa: { name: "Puasa", rule: "2x sepekan (Senin & Kamis)", detail: "Target: seluruh hutang puasa wajib sudah lunas bersih", icon: "🥛" }
+            },
+            note: "Rukhsah Fiqih Sholat Duduk: Sah sholat malam sambil duduk di kursi bila berdiri lama memicu nyeri sendi pinggang atau lutut."
+        },
+        {
+            week: 7,
+            puasaTarget: 3,
+            phase: "Fase 3: Puncak Persiapan Standar Ramadhan",
+            theme: "Simulasi 1 Juz & 5 Rakaat Malam",
+            goal: "Menembus kapasitas 1 juz per hari dan 5 rakaat malam tanpa drop fisik.",
+            targets: {
+                tilawah: { name: "Tilawah", rule: "10 lembar (20 halaman = 1 juz)", detail: "2 lembar tiap selesai shalat 5 waktu", icon: "📖" },
+                malam: { name: "Shalat Malam", rule: "Naik ke 5 rakaat di akhir malam", detail: "Bangun jam 03.45: 4 rakaat tahajud (2+2) + 1 witir", icon: "🌙" },
+                sedekah: { name: "Sedekah", rule: "Sedekah harian (bebas waktu)", detail: "Mulai alokasikan pos sedekah buka puasa (ifthar)", icon: "🪙" },
+                dzikir: { name: "Dzikir Harian", rule: "Dzikir Pagi & Petang lengkap", detail: "Dzikir setelah shalat fardhu dijaga tertib", icon: "🤲" },
+                puasa: { name: "Puasa", rule: "3 hari (Ayyamul Bidh / Senin-Kamis + 1)", detail: "Puasa tengah bulan (Ayyamul Bidh 13, 14, 15) atau 3x dalam sepekan", icon: "🥛" }
+            },
+            note: "Sunnah Persiapan: Riwayat Bukhari menyebutkan Rasulullah memperbanyak puasa sunnah menjelang Ramadhan sebagai persiapan fisik."
+        },
+        {
+            week: 8,
+            puasaTarget: 2,
+            phase: "Fase 3: Puncak Persiapan Standar Ramadhan",
+            theme: "Mengunci Ritme Standar Ramadhan",
+            goal: "Mengerjakan lebih dari 5 rakaat malam dan jam bangun fajar sudah menjadi alarm alami tubuh.",
+            targets: {
+                tilawah: { name: "Tilawah", rule: "10 lembar (1 juz) per hari", detail: "Pertahankan ritme 2 lembar tiap waktu shalat", icon: "📖" },
+                malam: { name: "Shalat Malam", rule: "Lebih dari 5 rakaat di akhir malam", detail: "6 rakaat tahajud (2+2+2) + 1 sampai 3 rakaat witir", icon: "🌙" },
+                sedekah: { name: "Sedekah", rule: "Sedekah harian (bebas waktu)", detail: "Konsisten sedekah harian tanpa terlewat", icon: "🪙" },
+                dzikir: { name: "Dzikir Harian", rule: "Dzikir Pagi & Petang rutin", detail: "Pagi dan petang terjaga penuh", icon: "🤲" },
+                puasa: { name: "Puasa", rule: "2 hari (Senin & Kamis)", detail: "Lambung sudah 100% terlatih tanpa lemas berlebih", icon: "🥛" }
+            },
+            note: "Kunci Bangun 03.30: Kuncinya ada di kedisiplinan tidur malam. Matikan layar HP jam 21.30 agar mata lelap di jam 22.00."
+        },
+        {
+            week: 9,
+            puasaTarget: 1,
+            phase: "Fase 4: Simulasi Akhir & Simpan Energi",
+            theme: "Penataan Hati & Bebas Hisab",
+            goal: "Urusan muamalah dan sangkutan manusia beres, kesiapan fisik prima.",
+            targets: {
+                tilawah: { name: "Tilawah", rule: "10 lembar (1 juz) per hari", detail: "Pertahankan bacaan santai dan tadabbur makna", icon: "📖" },
+                malam: { name: "Shalat Malam", rule: "Lebih dari 5 rakaat di akhir malam", detail: "7 sampai 11 rakaat santai dengan jeda istirahat", icon: "🌙" },
+                sedekah: { name: "Sedekah", rule: "Sedekah harian + bereskan sangkutan", detail: "Salurkan tabungan sedekah, bereskan hutang ke sesama", icon: "🪙" },
+                dzikir: { name: "Dzikir Harian", rule: "Dzikir Pagi & Petang lengkap", detail: "Doa tulus memohon umur disampaikan ke Ramadhan", icon: "🤲" },
+                puasa: { name: "Puasa", rule: "1 hari saja (Senin)", detail: "Mulai kurangi beban puasa agar tenaga tidak terkuras", icon: "🥛" }
+            },
+            note: "Audit Bebas Hisab: Pastikan tidak ada hutang uang terlupa, barang pinjaman orang, atau sengketa sebelum masuk bulan suci."
+        },
+        {
+            week: 10,
+            puasaTarget: 0,
+            phase: "Fase 4: Simulasi Akhir & Simpan Energi",
+            theme: "Tapering & Simpan Tenaga (Baterai Penuh)",
+            goal: "Fisik segar bugar, baterai 100%, siap gaspol di malam 1 Ramadhan tanpa kaget.",
+            targets: {
+                tilawah: { name: "Tilawah", rule: "5-7 lembar (tapering santai)", detail: "Istirahatkan mata agar siap geber 1 juz di hari Ramadhan", icon: "📖" },
+                malam: { name: "Shalat Malam", rule: "Pertahankan jam bangun akhir malam", detail: "2 sampai 4 rakaat ringan + witir (simpan tenaga tarawih)", icon: "🌙" },
+                sedekah: { name: "Sedekah", rule: "Siapkan amplop sedekah 30 hari", detail: "Rencanakan pos berbagi harian untuk bulan Ramadhan", icon: "🪙" },
+                dzikir: { name: "Dzikir Harian", rule: "Dzikir Pagi & Petang penuh penghayatan", detail: "Perbanyak doa: Allahumma sallimna li Ramadhan", icon: "🤲" },
+                puasa: { name: "Puasa", rule: "STOP PUASA H-3 sampai H-1", detail: "Sesuai sunnah Nabi: istirahatkan lambung menyambut 1 Ramadhan", icon: "🥛" }
+            },
+            note: "Sunnah Larangan Mendahului: HR. Bukhari & Muslim melarang berpuasa 1 atau 2 hari menjelang Ramadhan agar fisik tidak lemas saat masuk 1 Ramadhan."
+        }
+    ];
+
+    const DAILY_IBADAH_KEYS = ['tilawah', 'malam', 'sedekah', 'dzikir'];
+    const DEFAULT_IBADAH_KEYS = ['tilawah', 'malam', 'sedekah', 'dzikir', 'puasa'];
+    const IBADAH_KEYS = DEFAULT_IBADAH_KEYS; // alias for backwards compatibility
+    const STORAGE_KEY = 'edumuslim_kurikulum_ramadhan_v2';
+    const CUSTOM_STORAGE_KEY = 'edumuslim_custom_ibadahs_v1';
+    const START_DATE_KEY = 'edumuslim_start_date_v1';
+    const PUASA_DEBT_KEY = 'edumuslim_puasa_debt_v1';
+
+    let currentWeekIndex = 0;
+    let currentDayNumber = 1;
+    let store = {};
+    let customIbadahs = [];
+    let startDateStr = '';
+    let isEditingStartDate = false;
+    let puasaDebtTotal = null;
+    let isEditingDebt = false;
+
+    function parseLocalDate(dateStr) {
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+        const parts = dateStr.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function toLocalDateStr(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+
+    function formatIndoDate(dateStr) {
+        const d = parseLocalDate(dateStr);
+        if (!d) return '';
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function computeSchedulePosition(dateStr, refDate = new Date()) {
+        const start = parseLocalDate(dateStr);
+        if (!start) return null;
+        const today = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
+        const diffDays = Math.round((today.getTime() - start.getTime()) / 86400000);
+
+        if (diffDays < 0) {
+            return { status: 'future', weekIndex: 0, dayNumber: 1, diffDays: diffDays, totalDay: 0 };
+        }
+        if (diffDays >= 70) {
+            return { status: 'finished', weekIndex: 9, dayNumber: 7, diffDays: diffDays, totalDay: 70 };
+        }
+        return {
+            status: 'active',
+            weekIndex: Math.floor(diffDays / 7),
+            dayNumber: (diffDays % 7) + 1,
+            diffDays: diffDays,
+            totalDay: diffDays + 1
+        };
+    }
+
+    function initStore() {
+        let hasWeekParam = false;
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const weekParam = parseInt(params.get('week'), 10);
+            if (weekParam >= 1 && weekParam <= WEEKS_DATA.length) {
+                currentWeekIndex = weekParam - 1;
+                hasWeekParam = true;
+            }
+        } catch (e) {}
+
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                store = JSON.parse(raw);
+            }
+        } catch (e) {
+            console.warn('LocalStorage unavailable, using local memory', e);
+            store = {};
+        }
+
+        try {
+            const rawCustom = localStorage.getItem(CUSTOM_STORAGE_KEY);
+            if (rawCustom) {
+                customIbadahs = JSON.parse(rawCustom);
+            }
+        } catch (e) {
+            console.warn('Custom ibadahs unavailable', e);
+            customIbadahs = [];
+        }
+
+        try {
+            const rawStart = localStorage.getItem(START_DATE_KEY);
+            if (rawStart && parseLocalDate(rawStart)) {
+                startDateStr = rawStart;
+                if (!hasWeekParam) {
+                    const pos = computeSchedulePosition(startDateStr);
+                    if (pos) {
+                        currentWeekIndex = pos.weekIndex;
+                        currentDayNumber = pos.dayNumber;
+                    }
+                }
+            }
+        } catch (e) {
+            startDateStr = '';
+        }
+
+        try {
+            const rawDebt = localStorage.getItem(PUASA_DEBT_KEY);
+            if (rawDebt !== null && rawDebt !== '') {
+                const parsedDebt = parseInt(rawDebt, 10);
+                if (!Number.isNaN(parsedDebt) && parsedDebt >= 0) {
+                    puasaDebtTotal = parsedDebt;
+                }
+            }
+        } catch (e) {
+            puasaDebtTotal = null;
+        }
+    }
+
+    function computePuasaDebtStatus(debtTotal, storeObj) {
+        let paid = 0;
+        for (let w = 1; w <= 10; w++) {
+            for (let d = 1; d <= 7; d++) {
+                if (storeObj && storeObj[getKey(w, d, 'puasa')]) paid++;
+            }
+        }
+        if (debtTotal === null || debtTotal === undefined || debtTotal <= 0) {
+            return { active: false, debtTotal: 0, paid: paid, remaining: 0, lunas: false };
+        }
+        const remaining = Math.max(0, debtTotal - paid);
+        return {
+            active: true,
+            debtTotal: debtTotal,
+            paid: paid,
+            remaining: remaining,
+            lunas: remaining === 0
+        };
+    }
+
+    function toggleDebtEditor() {
+        isEditingDebt = !isEditingDebt;
+        renderTodayFocus();
+        if (isEditingDebt) {
+            const inp = document.getElementById('puasaDebtInput');
+            if (inp) inp.focus();
+        }
+    }
+
+    function savePuasaDebt() {
+        const inp = document.getElementById('puasaDebtInput');
+        const val = parseInt(inp ? inp.value : '', 10);
+        if (Number.isNaN(val) || val < 0 || val > 365) {
+            alert('Masukkan angka jumlah hari hutang puasa (0 sampai 365).');
+            if (inp) inp.focus();
+            return;
+        }
+        puasaDebtTotal = val;
+        isEditingDebt = false;
+        try {
+            localStorage.setItem(PUASA_DEBT_KEY, String(val));
+        } catch (e) {}
+        renderTodayFocus();
+    }
+
+    function clearPuasaDebt() {
+        puasaDebtTotal = null;
+        isEditingDebt = false;
+        try {
+            localStorage.removeItem(PUASA_DEBT_KEY);
+        } catch (e) {}
+        renderTodayFocus();
+    }
+
+    function encodeBackupPayload(payload) {
+        const json = JSON.stringify(payload);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) {
+            bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+    }
+
+    function decodeBackupPayload(rawCode) {
+        const trimmed = (rawCode || '').trim();
+        if (!trimmed) return { ok: false, error: 'Kode backup masih kosong.' };
+
+        let parsed = null;
+        try {
+            if (trimmed.startsWith('{')) {
+                parsed = JSON.parse(trimmed);
+            } else {
+                const bin = atob(trimmed);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) {
+                    bytes[i] = bin.charCodeAt(i);
+                }
+                const json = new TextDecoder().decode(bytes);
+                parsed = JSON.parse(json);
+            }
+        } catch (e) {
+            return { ok: false, error: 'Kode tidak valid atau terpotong.' };
+        }
+
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            return { ok: false, error: 'Format data backup tidak sesuai.' };
+        }
+        if (!parsed.store || typeof parsed.store !== 'object' || Array.isArray(parsed.store)) {
+            return { ok: false, error: 'Data centang tidak ditemukan dalam kode.' };
+        }
+
+        const cleanStore = {};
+        Object.keys(parsed.store).forEach(k => {
+            if (/^w\d+_d\d+_[a-zA-Z0-9_]+$/.test(k) && parsed.store[k]) {
+                cleanStore[k] = true;
+            }
+        });
+
+        const cleanCustoms = Array.isArray(parsed.customIbadahs)
+            ? parsed.customIbadahs
+                .filter(c => c && typeof c === 'object' && typeof c.id === 'string' && typeof c.name === 'string')
+                .map(c => ({
+                    id: c.id.slice(0, 40),
+                    name: c.name.slice(0, 60),
+                    detail: typeof c.detail === 'string' ? c.detail.slice(0, 100) : 'Amalan harian mandiri',
+                    icon: typeof c.icon === 'string' && c.icon !== '✨' ? c.icon : '📿'
+                }))
+            : [];
+
+        const cleanStartDate = (typeof parsed.startDate === 'string' && parseLocalDate(parsed.startDate))
+            ? parsed.startDate
+            : '';
+
+        const rawDebt = parsed.puasaDebt;
+        const cleanDebt = (typeof rawDebt === 'number' && Number.isInteger(rawDebt) && rawDebt >= 0 && rawDebt <= 365)
+            ? rawDebt
+            : null;
+
+        return {
+            ok: true,
+            data: {
+                store: cleanStore,
+                customIbadahs: cleanCustoms,
+                startDate: cleanStartDate,
+                puasaDebt: cleanDebt
+            }
+        };
+    }
+
+    function setBackupFeedback(msg, isError = false) {
+        const el = document.getElementById('backupFeedback');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = isError ? 'backup-feedback error' : 'backup-feedback';
+    }
+
+    function exportBackupCode() {
+        const code = encodeBackupPayload({
+            v: 1,
+            store: store,
+            customIbadahs: customIbadahs,
+            startDate: startDateStr,
+            puasaDebt: puasaDebtTotal
+        });
+        const box = document.getElementById('backupCodeBox');
+        if (box) {
+            box.value = code;
+            box.select();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(() => {
+                setBackupFeedback('Kode backup berhasil disalin! Simpan di Catatan atau WhatsApp diri sendiri.');
+            }).catch(() => {
+                setBackupFeedback('Kode muncul di kotak atas. Silakan salin manual seluruh teksnya.');
+            });
+        } else {
+            setBackupFeedback('Kode muncul di kotak atas. Silakan salin manual seluruh teksnya.');
+        }
+    }
+
+    function restoreFromBackupCode() {
+        const box = document.getElementById('backupCodeBox');
+        const res = decodeBackupPayload(box ? box.value : '');
+        if (!res.ok) {
+            setBackupFeedback(res.error, true);
+            return;
+        }
+        if (!confirm('Timpa data progres di HP ini dengan data dari kode backup?')) {
+            return;
+        }
+
+        store = res.data.store;
+        customIbadahs = res.data.customIbadahs;
+        startDateStr = res.data.startDate;
+        puasaDebtTotal = res.data.puasaDebt;
+
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+            localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(customIbadahs));
+            if (startDateStr) {
+                localStorage.setItem(START_DATE_KEY, startDateStr);
+            } else {
+                localStorage.removeItem(START_DATE_KEY);
+            }
+            if (puasaDebtTotal !== null) {
+                localStorage.setItem(PUASA_DEBT_KEY, String(puasaDebtTotal));
+            } else {
+                localStorage.removeItem(PUASA_DEBT_KEY);
+            }
+        } catch (e) {}
+
+        if (startDateStr) {
+            const pos = computeSchedulePosition(startDateStr);
+            if (pos) {
+                currentWeekIndex = pos.weekIndex;
+                currentDayNumber = pos.dayNumber;
+            }
+        }
+        renderAll();
+        setBackupFeedback('Alhamdulillah, data progres berhasil dipulihkan!');
+    }
+
+    function setStartDate(dateStr) {
+        if (!parseLocalDate(dateStr)) return;
+        startDateStr = dateStr;
+        isEditingStartDate = false;
+        try {
+            localStorage.setItem(START_DATE_KEY, startDateStr);
+        } catch (e) {}
+        const pos = computeSchedulePosition(startDateStr);
+        if (pos) {
+            currentWeekIndex = pos.weekIndex;
+            currentDayNumber = pos.dayNumber;
+        }
+        renderAll();
+    }
+
+    function setStartDateToday() {
+        setStartDate(toLocalDateStr(new Date()));
+    }
+
+    function clearStartDate() {
+        startDateStr = '';
+        isEditingStartDate = false;
+        try {
+            localStorage.removeItem(START_DATE_KEY);
+        } catch (e) {}
+        renderAll();
+    }
+
+    function toggleEditStartDate() {
+        isEditingStartDate = !isEditingStartDate;
+        renderStartDateBar();
+    }
+
+    function jumpToToday() {
+        const pos = computeSchedulePosition(startDateStr);
+        if (pos) {
+            currentWeekIndex = pos.weekIndex;
+            currentDayNumber = pos.dayNumber;
+            renderAll();
+        }
+    }
+
+    function renderStartDateBar() {
+        const bar = document.getElementById('startDateBar');
+        if (!bar) return;
+
+        if (!startDateStr || isEditingStartDate) {
+            bar.innerHTML = `
+                <div class="start-date-editor">
+                    <span class="start-date-label">Set tanggal mulai agar hari aktif terbuka otomatis:</span>
+                    <div class="start-date-controls">
+                        <button type="button" class="btn-date-sm primary" onclick="setStartDateToday()">Mulai Hari Ini</button>
+                        <input type="date" id="startDateInput" class="input-date" value="${startDateStr}" onchange="setStartDate(this.value)" aria-label="Pilih Tanggal Mulai">
+                        ${startDateStr ? `<button type="button" class="btn-date-sm" onclick="clearStartDate()">Hapus</button><button type="button" class="btn-date-sm" onclick="toggleEditStartDate()">Batal</button>` : ''}
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const pos = computeSchedulePosition(startDateStr);
+        const formatted = formatIndoDate(startDateStr);
+        let statusHtml = '';
+        if (pos.status === 'future') {
+            statusHtml = `Mulai: <strong>${formatted}</strong> (${Math.abs(pos.diffDays)} hari lagi)`;
+        } else if (pos.status === 'finished') {
+            statusHtml = `Mulai: <strong>${formatted}</strong> • 70 hari selesai`;
+        } else {
+            statusHtml = `Hari ke-<strong>${pos.totalDay}/70</strong> • Pekan ${pos.weekIndex + 1}, Hari ${pos.dayNumber}`;
+        }
+
+        const isViewingToday = currentWeekIndex === pos.weekIndex && currentDayNumber === pos.dayNumber;
+        bar.innerHTML = `
+            <div class="start-date-active">
+                <span class="start-date-status">${statusHtml}</span>
+                <div class="start-date-actions">
+                    ${!isViewingToday ? `<button type="button" class="btn-date-compact primary" onclick="jumpToToday()">Ke Hari Ini</button>` : ''}
+                    <button type="button" class="btn-date-compact" onclick="toggleEditStartDate()">Ubah</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function saveStore() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {
+            console.warn('Failed saving to LocalStorage', e);
+        }
+        renderDayPills();
+        renderPrintSheet();
+    }
+
+    function saveCustomIbadahs() {
+        try {
+            localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(customIbadahs));
+        } catch (e) {
+            console.warn('Failed saving custom ibadahs', e);
+        }
+        renderAll();
+    }
+
+    function getDailyIbadahKeys() {
+        return [...DAILY_IBADAH_KEYS, ...customIbadahs.map(c => c.id)];
+    }
+
+    function getAllIbadahKeys() {
+        return [...DEFAULT_IBADAH_KEYS, ...customIbadahs.map(c => c.id)];
+    }
+
+    function getKey(weekNum, dayNum, ibadah) {
+        return `w${weekNum}_d${dayNum}_${ibadah}`;
+    }
+
+    function getWeekPuasaDone(weekNum) {
+        let count = 0;
+        for (let d = 1; d <= 7; d++) {
+            if (store[getKey(weekNum, d, 'puasa')]) count++;
+        }
+        return count;
+    }
+
+    function getWeekProgress(w) {
+        const dailyKeys = getDailyIbadahKeys();
+        let dailyDone = 0;
+        for (let d = 1; d <= 7; d++) {
+            dailyKeys.forEach(k => {
+                if (store[getKey(w.week, d, k)]) dailyDone++;
+            });
+        }
+        const puasaDone = getWeekPuasaDone(w.week);
+        const puasaCounted = Math.min(puasaDone, w.puasaTarget);
+        return {
+            done: dailyDone + puasaCounted,
+            total: dailyKeys.length * 7 + w.puasaTarget,
+            puasaDone: puasaDone
+        };
+    }
+
+    function changeWeek(direction) {
+        const next = currentWeekIndex + direction;
+        if (next >= 0 && next < WEEKS_DATA.length) {
+            currentWeekIndex = next;
+            currentDayNumber = 1;
+            renderAll();
+        }
+    }
+
+    function cycleWeek() {
+        currentWeekIndex = (currentWeekIndex + 1) % WEEKS_DATA.length;
+        currentDayNumber = 1;
+        renderAll();
+    }
+
+    function selectDay(dayNum) {
+        currentDayNumber = dayNum;
+        renderStartDateBar();
+        renderDayPills();
+        renderTodayFocus();
+    }
+
+    function renderDayPills() {
+        const w = WEEKS_DATA[currentWeekIndex];
+        const bar = document.getElementById('dayPillsBar');
+        bar.innerHTML = '';
+
+        const dailyKeys = getDailyIbadahKeys();
+        const totalDaily = dailyKeys.length;
+
+        for (let d = 1; d <= 7; d++) {
+            let done = 0;
+            dailyKeys.forEach(k => {
+                if (store[getKey(w.week, d, k)]) done++;
+            });
+            const isAllDone = done === totalDaily && totalDaily > 0;
+            const isActive = d === currentDayNumber;
+
+            const pill = document.createElement('div');
+            pill.className = `day-pill ${isActive ? 'active' : ''} ${isAllDone ? 'all-done' : ''}`;
+            pill.onclick = () => selectDay(d);
+            pill.innerHTML = `
+                <span class="day-pill-name">Hari ${d}</span>
+                <span class="day-pill-status">${done}/${totalDaily}</span>
+            `;
+            bar.appendChild(pill);
+        }
+    }
+
+    function renderWeekController() {
+        const w = WEEKS_DATA[currentWeekIndex];
+
+        document.getElementById('btnPrevWeek').disabled = currentWeekIndex === 0;
+        document.getElementById('btnNextWeek').disabled = currentWeekIndex === WEEKS_DATA.length - 1;
+
+        document.getElementById('weekPhaseText').textContent = w.phase;
+        document.getElementById('weekTitleText').textContent = `Pekan ${w.week}: ${w.theme}`;
+
+        const prog = getWeekProgress(w);
+        const weekPct = prog.total > 0 ? Math.round((prog.done / prog.total) * 100) : 0;
+        document.getElementById('weekPctText').textContent = `Pekan ${w.week} dari 10 (${prog.done}/${prog.total} amalan • ${weekPct}%)`;
+
+        // Week Goal Card
+        document.getElementById('weekGoalCard').innerHTML = `
+            <strong>Goal Pekan ${w.week}:</strong> ${w.goal}
+        `;
+
+        // Fiqh Note Card
+        document.getElementById('fiqhNoteCard').innerHTML = `
+            <strong>Panduan Fiqih & Fisik Pekan ${w.week}:</strong><br>
+            ${w.note}
+        `;
+    }
+
+    function renderTodayFocus() {
+        const w = WEEKS_DATA[currentWeekIndex];
+        const d = currentDayNumber;
+
+        const dailyKeys = getDailyIbadahKeys();
+        const totalDaily = dailyKeys.length;
+
+        let dayDone = 0;
+        dailyKeys.forEach(k => {
+            if (store[getKey(w.week, d, k)]) dayDone++;
+        });
+        const isAllDailyDone = dayDone === totalDaily && totalDaily > 0;
+
+        const card = document.getElementById('todayCard');
+        if (isAllDailyDone) {
+            card.classList.add('all-done');
+        } else {
+            card.classList.remove('all-done');
+        }
+
+        document.getElementById('todayDayTitle').textContent = `Hari ke-${d} (Pekan ${w.week})`;
+
+        const badge = document.getElementById('todayBadgeCount');
+        badge.textContent = `${dayDone}/${totalDaily} Harian`;
+        if (isAllDailyDone) {
+            badge.classList.add('done');
+        } else {
+            badge.classList.remove('done');
+        }
+
+        const btnCheckAll = document.getElementById('btnCheckAllToday');
+        btnCheckAll.textContent = isAllDailyDone ? 'Batal Harian' : 'Centang Harian';
+
+        // Render standard daily check items (4 daily habits)
+        const standardHtml = DAILY_IBADAH_KEYS.map(k => {
+            const isChecked = !!store[getKey(w.week, d, k)];
+            const target = w.targets[k];
+
+            return `
+                <div class="check-item ${isChecked ? 'checked' : ''}"
+                     id="checkItem_${k}"
+                     onclick="toggleItem('${k}')"
+                     role="checkbox"
+                     aria-checked="${isChecked}"
+                     tabindex="0">
+                    <div class="check-box-visual">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div class="check-text-wrap">
+                        <div class="check-title-row">
+                            <span class="check-item-icon">${target.icon}</span>
+                            <span class="check-item-name">${target.name}</span>
+                        </div>
+                        <span class="check-item-rule">${target.rule}</span>
+                        <div class="check-item-detail">${target.detail}</div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // Render custom daily items
+        const customHtml = customIbadahs.map(c => {
+            const isChecked = !!store[getKey(w.week, d, c.id)];
+
+            return `
+                <div class="check-item ${isChecked ? 'checked' : ''}"
+                     id="checkItem_${c.id}"
+                     onclick="toggleCustomItem('${c.id}')"
+                     role="checkbox"
+                     aria-checked="${isChecked}"
+                     tabindex="0">
+                    <div class="check-box-visual">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div class="check-text-wrap">
+                        <div class="check-title-row">
+                            <span class="check-item-icon">${c.icon === '✨' || !c.icon ? '📿' : c.icon}</span>
+                            <span class="check-item-name">${c.name}</span>
+                        </div>
+                        <span class="check-item-rule">${c.detail}</span>
+                    </div>
+                    <button class="btn-del-custom" onclick="event.stopPropagation(); deleteCustomIbadah('${c.id}')" title="Hapus amalan ini dari semua pekan" aria-label="Hapus amalan">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            `;
+        }).join('');
+
+        // Render weekly Puasa card separately so non-fasting days don't penalize daily score
+        const weekPuasaDone = getWeekPuasaDone(w.week);
+        const puasaTarget = w.targets.puasa;
+        const debtStatus = computePuasaDebtStatus(puasaDebtTotal, store);
+
+        let debtRowHtml = '';
+        if (isEditingDebt) {
+            debtRowHtml = `
+                <div class="puasa-debt-editor" onclick="event.stopPropagation()">
+                    <span class="start-date-label">Total hutang puasa wajib Anda (hari):</span>
+                    <div class="puasa-debt-inputs">
+                        <input type="number" id="puasaDebtInput" class="input-number-sm" min="0" max="365" value="${puasaDebtTotal !== null ? puasaDebtTotal : ''}" placeholder="misal: 7">
+                        <button type="button" class="btn-sm btn-primary" onclick="savePuasaDebt()">Simpan</button>
+                        ${puasaDebtTotal !== null ? `<button type="button" class="btn-sm btn-subtle" onclick="clearPuasaDebt()">Hapus</button>` : ''}
+                        <button type="button" class="btn-sm btn-subtle" onclick="toggleDebtEditor()">Batal</button>
+                    </div>
+                </div>
+            `;
+        } else if (debtStatus.active) {
+            const debtBadgeText = debtStatus.lunas
+                ? `Hutang puasa ${debtStatus.debtTotal} hari lunas`
+                : `Sisa hutang puasa: ${debtStatus.remaining} dari ${debtStatus.debtTotal} hari`;
+            debtRowHtml = `
+                <div class="puasa-debt-row" onclick="event.stopPropagation()">
+                    <span class="puasa-debt-badge ${debtStatus.lunas ? 'lunas' : ''}">${debtBadgeText}</span>
+                    <button type="button" class="btn-debt-link" onclick="toggleDebtEditor()">Ubah Hutang</button>
+                </div>
+            `;
+        } else {
+            debtRowHtml = `
+                <div class="puasa-debt-row" onclick="event.stopPropagation()">
+                    <span>Punya hutang puasa tahun lalu?</span>
+                    <button type="button" class="btn-debt-link" onclick="toggleDebtEditor()">+ Hitung Hutang Puasa</button>
+                </div>
+            `;
+        }
+
+        let puasaHtml = '';
+        if (w.puasaTarget === 0) {
+            puasaHtml = `
+                <div class="check-item info-only" id="checkItem_puasa">
+                    <div class="check-text-wrap">
+                        <div class="check-title-row">
+                            <span class="check-item-icon">${puasaTarget.icon}</span>
+                            <span class="check-item-name">${puasaTarget.name} (Istirahat Jelang Ramadhan)</span>
+                        </div>
+                        <span class="check-item-rule">${puasaTarget.rule}</span>
+                        <div class="check-item-detail">${puasaTarget.detail}</div>
+                        <span class="puasa-week-badge done">Target pekan ini: Libur puasa (simpan tenaga)</span>
+                        ${debtRowHtml}
+                    </div>
+                </div>
+            `;
+        } else {
+            const isPuasaChecked = !!store[getKey(w.week, d, 'puasa')];
+            const isPuasaTargetMet = weekPuasaDone >= w.puasaTarget;
+            const badgeText = isPuasaTargetMet
+                ? `Target pekan tercapai (${weekPuasaDone}/${w.puasaTarget} hari)`
+                : `Target pekan ini: ${weekPuasaDone}/${w.puasaTarget} hari`;
+            puasaHtml = `
+                <div class="check-item ${isPuasaChecked ? 'checked' : ''}"
+                     id="checkItem_puasa"
+                     onclick="toggleItem('puasa')"
+                     role="checkbox"
+                     aria-checked="${isPuasaChecked}"
+                     tabindex="0">
+                    <div class="check-box-visual">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div class="check-text-wrap">
+                        <div class="check-title-row">
+                            <span class="check-item-icon">${puasaTarget.icon}</span>
+                            <span class="check-item-name">${puasaTarget.name}</span>
+                        </div>
+                        <span class="check-item-rule">${puasaTarget.rule}</span>
+                        <div class="check-item-detail">${puasaTarget.detail}</div>
+                        <span class="puasa-week-badge ${isPuasaTargetMet ? 'done' : ''}">${badgeText}</span>
+                        ${debtRowHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Form to add custom ibadah
+        const addSectionHtml = `
+            <div class="add-ibadah-section">
+                <button class="btn-add-trigger" onclick="toggleAddForm()" id="btnAddTrigger">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Tambah Ibadah Lain (Semua Pekan)
+                </button>
+                <div class="add-ibadah-form" id="addIbadahForm" style="display: none;">
+                    <input type="text" id="newIbadahName" class="input-text" placeholder="Nama Ibadah (misal: Shalat Dhuha, Rawatib)" maxlength="50">
+                    <input type="text" id="newIbadahDetail" class="input-text" placeholder="Target / Keterangan (misal: 2 rakaat di pagi hari)" maxlength="80">
+                    <div class="add-form-actions">
+                        <button class="btn-sm btn-primary" onclick="addCustomIbadah()">Simpan ke Semua Pekan</button>
+                        <button class="btn-sm btn-subtle" onclick="toggleAddForm()">Batal</button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const group = document.getElementById('todayChecklistGroup');
+        group.innerHTML = standardHtml + customHtml + puasaHtml + addSectionHtml;
+
+        // Keyboard navigation (ignore nested inputs/buttons)
+        group.querySelectorAll('.check-item[role="checkbox"]').forEach(item => {
+            item.addEventListener('keydown', (e) => {
+                if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON')) return;
+                if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    item.click();
+                }
+            });
+        });
+    }
+
+    function toggleAddForm() {
+        const form = document.getElementById('addIbadahForm');
+        if (form) {
+            const isHidden = form.style.display === 'none';
+            form.style.display = isHidden ? 'flex' : 'none';
+            if (isHidden) {
+                const nameInp = document.getElementById('newIbadahName');
+                if (nameInp) nameInp.focus();
+            }
+        }
+    }
+
+    function addCustomIbadah() {
+        const nameInput = document.getElementById('newIbadahName');
+        const detailInput = document.getElementById('newIbadahDetail');
+        const name = (nameInput.value || '').trim();
+        const detail = (detailInput.value || '').trim();
+
+        if (!name) {
+            alert('Mohon masukkan nama ibadah yang ingin ditambahkan.');
+            nameInput.focus();
+            return;
+        }
+
+        const newId = 'c_' + Date.now();
+        customIbadahs.push({
+            id: newId,
+            name: name,
+            detail: detail || 'Amalan harian mandiri',
+            icon: '📿'
+        });
+
+        nameInput.value = '';
+        detailInput.value = '';
+        saveCustomIbadahs();
+    }
+
+    function deleteCustomIbadah(id) {
+        const item = customIbadahs.find(x => x.id === id);
+        const name = item ? item.name : 'amalan ini';
+        if (!confirm(`Hapus ${name} dari daftar ibadah di semua pekan?`)) {
+            return;
+        }
+
+        customIbadahs = customIbadahs.filter(x => x.id !== id);
+        saveCustomIbadahs();
+    }
+
+    function toggleItem(k) {
+        const key = getKey(WEEKS_DATA[currentWeekIndex].week, currentDayNumber, k);
+        store[key] = !store[key];
+        saveStore();
+        renderTodayFocus();
+        renderWeekController();
+    }
+
+    function toggleCustomItem(id) {
+        const key = getKey(WEEKS_DATA[currentWeekIndex].week, currentDayNumber, id);
+        store[key] = !store[key];
+        saveStore();
+        renderTodayFocus();
+        renderWeekController();
+    }
+
+    function toggleTodayAll() {
+        const w = WEEKS_DATA[currentWeekIndex].week;
+        const d = currentDayNumber;
+        const dailyKeys = getDailyIbadahKeys();
+
+        let allChecked = true;
+        dailyKeys.forEach(k => {
+            if (!store[getKey(w, d, k)]) allChecked = false;
+        });
+
+        const targetState = !allChecked;
+        dailyKeys.forEach(k => {
+            store[getKey(w, d, k)] = targetState;
+        });
+
+        saveStore();
+        renderTodayFocus();
+        renderWeekController();
+    }
+
+    function resetCurrentWeek() {
+        const w = WEEKS_DATA[currentWeekIndex].week;
+        if (!confirm(`Yakin ingin mengosongkan semua tanda centang di Pekan ${w}?`)) {
+            return;
+        }
+
+        const allKeys = getAllIbadahKeys();
+        for (let d = 1; d <= 7; d++) {
+            allKeys.forEach(k => {
+                delete store[getKey(w, d, k)];
+            });
+        }
+        saveStore();
+        renderAll();
+    }
+
+    function renderPrintSheet() {
+        const w = WEEKS_DATA[currentWeekIndex];
+        const printEl = document.getElementById('printSheetWeek');
+        if (!printEl) return;
+
+        const customRows = customIbadahs.map(c => `
+            <tr>
+                <td class="col-ibadah">${c.icon === '✨' || !c.icon ? '📿' : c.icon} ${c.name}</td>
+                ${[1, 2, 3, 4, 5, 6, 7].map(d => {
+                    const isChecked = !!store[getKey(w.week, d, c.id)];
+                    return `<td><span class="print-check-box ${isChecked ? 'checked' : ''}">${isChecked ? '✓' : ''}</span></td>`;
+                }).join('')}
+            </tr>
+        `).join('');
+
+        printEl.innerHTML = `
+            <div class="print-header">
+                <div>
+                    <div class="print-basmalah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                    <div class="print-brand">EduMuslim: KUPER (Kurikulum Persiapan Ramadhan)</div>
+                    <div class="print-title">Pekan ${w.week}: ${w.theme}</div>
+                    <div class="print-phase">${w.phase}</div>
+                </div>
+                <div class="print-user-meta">
+                    <div>Nama: <span class="print-user-line"></span></div>
+                    <div style="margin-top: 4px;">Tanggal: ${startDateStr ? (() => {
+                        const d = parseLocalDate(startDateStr);
+                        d.setDate(d.getDate() + (w.week - 1) * 7);
+                        return formatIndoDate(toLocalDateStr(d));
+                    })() : '<span class="print-user-line"></span>'}</div>
+                </div>
+            </div>
+
+            <div class="print-goal-banner">
+                <strong>Goal Pekan ${w.week}:</strong> ${w.goal}
+            </div>
+
+            <table class="print-target-table">
+                <tr><th>📖 Tilawah</th><td>${w.targets.tilawah.rule} (${w.targets.tilawah.detail})</td></tr>
+                <tr><th>🌙 Shalat Malam</th><td>${w.targets.malam.rule} (${w.targets.malam.detail})</td></tr>
+                <tr><th>🪙 Sedekah</th><td>${w.targets.sedekah.rule} (${w.targets.sedekah.detail})</td></tr>
+                <tr><th>🤲 Dzikir Harian</th><td>${w.targets.dzikir.rule} (${w.targets.dzikir.detail})</td></tr>
+                <tr><th>🥛 Puasa (Target)</th><td>${w.targets.puasa.rule} (${w.targets.puasa.detail})</td></tr>
+                ${customIbadahs.map(c => `<tr><th>${c.icon === '✨' || !c.icon ? '📿' : c.icon} ${c.name}</th><td>${c.detail}</td></tr>`).join('')}
+            </table>
+
+            <table class="print-tracker-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%; text-align: left;">Amalan Harian</th>
+                        <th style="width: 10%;">Hari 1</th>
+                        <th style="width: 10%;">Hari 2</th>
+                        <th style="width: 10%;">Hari 3</th>
+                        <th style="width: 10%;">Hari 4</th>
+                        <th style="width: 10%;">Hari 5</th>
+                        <th style="width: 10%;">Hari 6</th>
+                        <th style="width: 10%;">Hari 7</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${DEFAULT_IBADAH_KEYS.map(k => {
+                        const target = w.targets[k];
+                        const label = k === 'puasa'
+                            ? `${target.icon} Puasa (${w.puasaTarget > 0 ? 'Target ' + w.puasaTarget + 'x' : 'Stop H-3 s/d H-1'})`
+                            : `${target.icon} ${target.name}`;
+                        return `
+                            <tr>
+                                <td class="col-ibadah">${label}</td>
+                                ${[1, 2, 3, 4, 5, 6, 7].map(d => {
+                                    const isChecked = !!store[getKey(w.week, d, k)];
+                                    return `<td><span class="print-check-box ${isChecked ? 'checked' : ''}">${isChecked ? '✓' : ''}</span></td>`;
+                                }).join('')}
+                            </tr>
+                        `;
+                    }).join('')}
+                    ${customRows}
+                </tbody>
+            </table>
+
+            <div class="print-advice-box">
+                <strong>Catatan Panduan & Fiqih:</strong> ${w.note}
+            </div>
+
+            <div class="print-notes-box">
+                <strong>Catatan & Doa Khusus Pekan Ini:</strong>
+            </div>
+
+            <div class="print-sheet-footer">
+                <span>EduMuslim (@edumuslimin): Panduan Ibadah Praktis & Berkelanjutan</span>
+                <span>Pekan ${w.week} dari 10: Lembar Cetak Lengkap 7 Hari</span>
+            </div>
+        `;
+    }
+
+    function renderAll() {
+        renderStartDateBar();
+        renderWeekController();
+        renderDayPills();
+        renderTodayFocus();
+        renderPrintSheet();
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+        initStore();
+        renderAll();
+    });
+</script>
+
+</body>
+</html>

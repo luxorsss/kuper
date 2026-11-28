@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lembar Cetak A4: KUPER (Kurikulum Persiapan Ramadhan) | EduMuslim</title>
+    <style>
+        /* === PRINT-FIRST A4 CLEAN DESIGN === */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --font-serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --border-color: #333333;
+            --border-light: #cccccc;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: #e2e8f0;
+            color: #111111;
+            line-height: 1.4;
+            padding: 24px;
+        }
+
+        /* Screen Toolbar */
+        .no-print-toolbar {
+            max-width: 800px;
+            margin: 0 auto 20px;
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toolbar-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #065f46;
+        }
+
+        .toolbar-desc {
+            font-size: 0.82rem;
+            color: #475569;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-back-index {
+            background: #f1f5f9;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-back-index:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-print {
+            background: #065f46;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-print:hover {
+            background: #047857;
+        }
+
+        /* Page Container (Each Week = 1 A4 Page) */
+        .sheet-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .page-sheet {
+            background: #ffffff;
+            padding: 32px 36px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .sheet-header {
+            border-bottom: 2px solid #111111;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .sheet-brand {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #065f46;
+            text-transform: uppercase;
+        }
+
+        .sheet-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #111111;
+            margin-top: 2px;
+        }
+
+        .sheet-phase {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .sheet-user-meta {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .sheet-user-line {
+            display: inline-block;
+            width: 140px;
+            border-bottom: 1px dotted #333333;
+            margin-left: 6px;
+        }
+
+        .goal-banner {
+            background: #f8fafc;
+            border-left: 4px solid #065f46;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+            color: #1f2937;
+        }
+
+        /* Target Reference Table */
+        .target-summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 0.84rem;
+        }
+
+        .target-summary-table th,
+        .target-summary-table td {
+            border: 1px solid #d1d5db;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .target-summary-table th {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+            width: 22%;
+        }
+
+        /* 7 Days Daily Tracker Matrix */
+        .tracker-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        .tracker-table th,
+        .tracker-table td {
+            border: 1px solid #111111;
+            padding: 8px 8px;
+            text-align: center;
+        }
+
+        .tracker-table th {
+            background: #f1f5f9;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .tracker-table td.col-ibadah {
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.82rem;
+            background: #fafafa;
+            width: 28%;
+        }
+
+        .check-box-print {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 1.5px solid #111111;
+            border-radius: 3px;
+            vertical-align: middle;
+        }
+
+        /* Advice Box */
+        .advice-box {
+            border: 1px dashed #d97706;
+            background: #fffbeb;
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #92400e;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        /* Notes Box */
+        .notes-box {
+            border: 1px solid #d1d5db;
+            padding: 10px 14px;
+            border-radius: 4px;
+            height: 65px;
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        .sheet-footer {
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: #475569;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 6px;
+        }
+
+        /* Print Media Styles */
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                color: #000000 !important;
+            }
+
+            .no-print-toolbar {
+                display: none !important;
+            }
+
+            .sheet-container {
+                max-width: 100% !important;
+                gap: 0 !important;
+            }
+
+            .page-sheet {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 24px 28px !important;
+                margin: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="no-print-toolbar">
+    <div>
+        <div class="toolbar-title">Lembar Cetak Fisik 10 Pekan (A4 Printable)</div>
+        <div class="toolbar-desc">Siap dicetak dengan printer rumah untuk ditempel di dinding kamar atau diletakkan di meja belajar.</div>
+    </div>
+    <div class="toolbar-actions">
+        <a class="btn-back-index" href="index.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Kembali ke Tracker
+        </a>
+        <button class="btn-print" onclick="window.print()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Cetak Lembar A4
+        </button>
+    </div>
+</div>
+
+<div class="sheet-container" id="sheetContainer">
+    <!-- Rendered 10 Sheets by Script -->
+</div>
+
+<script>
+    const WEEKS_DATA = [
+        {
+            week: 1,
+            puasaTarget: 1,
+            phase: "Fase 1: Fondasi Ritme & Jam Biologis",
+            theme: "Penguncian Jam Tidur & Audit Awal",
+            goal: "Ritme bangun sebelum Subuh dan sedekah harian mulai terbentuk tanpa rasa terbebani.",
+            tilawah: "1 lembar (2 halaman) / hari (1 hal ba'da Subuh, 1 hal ba'da Maghrib)",
+            malam: "1 rakaat witir sebelum tidur (maksimal tidur jam 22.00, witir ba'da Isya)",
+            sedekah: "Sedekah harian bebas waktu (minimal 1x sehari, kaleng subuh/transfer)",
+            dzikir: "Dzikir Pagi ringkas (Ayat Kursi, 3 Qul, Sayyidul Istighfar)",
+            puasa: "1x sepekan (cicil hutang / sunnah) + pola hidrasi air putih 2-4-2",
+            advice: "Bagi yang lututnya mudah linu, shalat witir boleh dikerjakan sambil duduk di kursi."
+        },
+        {
+            week: 2,
+            puasaTarget: 1,
+            phase: "Fase 1: Fondasi Ritme & Jam Biologis",
+            theme: "Stabilisasi Melek Fajar",
+            goal: "Shalat 1 rakaat witir malam terasa ringan, tubuh mulai terhidrasi dengan baik.",
+            tilawah: "2 lembar (4 halaman) / hari (dicicil 1 halaman tiap ba'da shalat fardhu)",
+            malam: "1 rakaat witir sebelum tidur (pertahankan konsistensi tidur maks jam 22.00)",
+            sedekah: "Sedekah harian bebas waktu + sematkan doa khusus kesehatan fisik Ramadhan",
+            dzikir: "Dzikir Pagi ringkas + 3 Qul petang saat sore ba'da Maghrib",
+            puasa: "1x sepekan (cicil hutang / sunnah), evaluasi kenyamanan lambung",
+            advice: "Pola Hidrasi 2-4-2: 2 gelas saat buka, 4 gelas sepanjang malam, 2 gelas saat sahur."
+        },
+        {
+            week: 3,
+            puasaTarget: 1,
+            phase: "Fase 1: Fondasi Ritme & Jam Biologis",
+            theme: "Peningkatan Shalat Malam Sebelum Tidur",
+            goal: "Mampu mengerjakan 3 rakaat malam sebelum tidur dengan tenang dan tidak terburu-buru.",
+            tilawah: "3 lembar (6 halaman) / hari (dicicil 1-2 lembar tiap waktu shalat)",
+            malam: "3 rakaat sebelum tidur (2 rakaat shalat malam + 1 rakaat witir)",
+            sedekah: "Sedekah harian bebas waktu (jaga rantai tidak putus setiap hari)",
+            dzikir: "Dzikir Pagi lengkap + Petang ringkas dari buku saku/aplikasi",
+            puasa: "1x sepekan (cicil hutang / sunnah) + latihan menu sahur rendah minyak",
+            advice: "Menu Sahur Bergizi: Perbanyak serat dan protein (telur/tahu/tempe), kurangi gorengan."
+        },
+        {
+            week: 4,
+            puasaTarget: 2,
+            phase: "Fase 2: Kapasitas Fisik & Pelunasan Hutang",
+            theme: "Masuk Setengah Juz Tilawah",
+            goal: "Mencapai target setengah juz (10 halaman) per hari tanpa kelelahan mata.",
+            tilawah: "5 lembar (10 halaman = 1/2 juz) / hari (tepat 1 lembar tiap selesai shalat 5 waktu)",
+            malam: "3 rakaat sebelum tidur (2 rakaat malam + 1 witir, perpanjang bacaan surat)",
+            sedekah: "Sedekah harian bebas waktu + tambah sedekah makanan ke orang sekitar minimal 1x",
+            dzikir: "Dzikir Pagi & Petang lengkap rutin pagi dan sore",
+            puasa: "Naik ke 2x sepekan (Senin & Kamis) cicil sisa hutang puasa wajib",
+            advice: "Kenyamanan Mata: Jika mata lelah membaca mushaf kecil, gunakan mushaf ukuran A4/B5 huruf besar."
+        },
+        {
+            week: 5,
+            puasaTarget: 2,
+            phase: "Fase 2: Kapasitas Fisik & Pelunasan Hutang",
+            theme: "Transisi Bangun di Akhir Malam",
+            goal: "Mulai berhasil shalat di sepertiga akhir malam menjelang Subuh.",
+            tilawah: "5 lembar (1/2 juz) per hari, pertahankan ritme 1 lembar ba'da shalat",
+            malam: "Mulai di akhir malam (3 rakaat): Bangun 20 mnt sblm Subuh (2 rakaat tahajud + 1 witir)",
+            sedekah: "Sedekah harian + berbagi makanan 1x sepekan",
+            dzikir: "Dzikir Pagi & Petang + istighfar 70x di waktu sahur/fajar",
+            puasa: "2x sepekan (Senin & Kamis) adaptasi lambung dua hari sepekan",
+            advice: "Alarm Lembut: Pasang alarm dengan nada tenang dan letakkan HP agak jauh dari kasur."
+        },
+        {
+            week: 6,
+            puasaTarget: 2,
+            phase: "Fase 2: Kapasitas Fisik & Pelunasan Hutang",
+            theme: "Pemantapan Tahajud & Target Hutang Tuntas",
+            goal: "Hutang puasa wajib tahun lalu tuntas 100% dan tahajud akhir malam mulai nyaman.",
+            tilawah: "7-8 lembar / hari (Subuh 2, Dzuhur 2, Ashar 1, Maghrib 1, Isya 1-2)",
+            malam: "3 rakaat di akhir malam (Bangun jam 04.00: 2 rakaat tahajud + 1 witir santai)",
+            sedekah: "Sedekah harian bebas waktu, jaga konsistensi keberkahan harian",
+            dzikir: "Dzikir Pagi & Petang + sholawat 100x setiap ada waktu senggang",
+            puasa: "2x sepekan (Senin & Kamis): target seluruh hutang wajib sudah lunas",
+            advice: "Rukhsah Fiqih Sholat Duduk: Sah sholat malam sambil duduk di kursi bila berdiri lama memicu nyeri sendi."
+        },
+        {
+            week: 7,
+            puasaTarget: 3,
+            phase: "Fase 3: Puncak Persiapan Standar Ramadhan",
+            theme: "Simulasi 1 Juz & 5 Rakaat Malam",
+            goal: "Menembus kapasitas 1 juz per hari dan 5 rakaat malam tanpa drop fisik.",
+            tilawah: "10 lembar (20 halaman = 1 juz) / hari (2 lembar tiap selesai shalat 5 waktu)",
+            malam: "Naik ke 5 rakaat di akhir malam (Bangun jam 03.45: 4 rakaat tahajud + 1 witir)",
+            sedekah: "Sedekah harian bebas waktu + alokasi pos sedekah buka puasa (ifthar)",
+            dzikir: "Dzikir Pagi & Petang lengkap + dzikir setelah shalat fardhu dijaga tertib",
+            puasa: "3 hari (Ayyamul Bidh atau Senin-Kamis + 1)",
+            advice: "Sunnah Persiapan: Riwayat hadits shahih menyebutkan Rasulullah paling banyak berpuasa sunnah sebelum Ramadhan sebagai persiapan fisik."
+        },
+        {
+            week: 8,
+            puasaTarget: 2,
+            phase: "Fase 3: Puncak Persiapan Standar Ramadhan",
+            theme: "Mengunci Ritme Standar Ramadhan",
+            goal: "Mengerjakan lebih dari 5 rakaat malam dan jam bangun fajar sudah menjadi alarm alami tubuh.",
+            tilawah: "10 lembar (1 juz) per hari (mempertahankan ritme 2 lembar tiap shalat)",
+            malam: "Lebih dari 5 rakaat di akhir malam (6 rakaat tahajud + 1 sampai 3 witir)",
+            sedekah: "Sedekah harian bebas waktu konsisten setiap hari",
+            dzikir: "Dzikir Pagi & Petang rutin penuh penghayatan",
+            puasa: "2 hari (Senin & Kamis): lambung sudah 100% terlatih tanpa lemas",
+            advice: "Kunci Bangun 03.30: Disiplin tidur malam. Matikan layar HP jam 21.30 agar mata lelap di jam 22.00."
+        },
+        {
+            week: 9,
+            puasaTarget: 1,
+            phase: "Fase 4: Simulasi Akhir & Simpan Energi (H-14)",
+            theme: "Penataan Hati & Bebas Hisab",
+            goal: "Urusan muamalah dan sangkutan manusia beres, kesiapan fisik prima.",
+            tilawah: "10 lembar (1 juz) per hari, pertahankan bacaan santai dan tadabbur",
+            malam: "Lebih dari 5 rakaat di akhir malam (7 sampai 11 rakaat santai jeda istirahat)",
+            sedekah: "Sedekah harian + salurkan tabungan sedekah & bereskan hutang ke sesama",
+            dzikir: "Dzikir Pagi & Petang lengkap + doa memohon umur disampaikan ke Ramadhan",
+            puasa: "1 hari saja (Senin): mulai kurangi beban puasa agar tenaga tidak terkuras",
+            advice: "Audit Bebas Hisab: Bereskan hutang uang terlupa, barang pinjaman, atau sengketa sebelum Ramadhan."
+        },
+        {
+            week: 10,
+            puasaTarget: 0,
+            phase: "Fase 4: Simulasi Akhir & Simpan Energi (H-7)",
+            theme: "Tapering & Simpan Tenaga (Baterai Penuh)",
+            goal: "Fisik segar bugar, baterai 100%, siap gaspol di malam 1 Ramadhan tanpa kaget.",
+            tilawah: "5-7 lembar (tapering santai) istirahatkan mata agar siap geber di Ramadhan",
+            malam: "Pertahankan jam bangun akhir malam, 2-4 rakaat ringan + witir (simpan tenaga)",
+            sedekah: "Siapkan amplop sedekah 30 hari untuk bulan Ramadhan",
+            dzikir: "Dzikir Pagi & Petang penuh penghayatan: Allahumma sallimna li Ramadhan",
+            puasa: "STOP PUASA H-3 sampai H-1 (istirahat lambung sesuai hadits Nabi)",
+            advice: "Sunnah Larangan Mendahului: HR. Bukhari no. 1914 & Muslim no. 1082 (لَا تَقَدَّمُوا رَمَضَانَ بِصَوْمِ يَوْمٍ وَلَا يَوْمَيْنِ) melarang puasa 1-2 hari sebelum Ramadhan agar fisik prima."
+        }
+    ];
+
+    // Load custom ibadahs from localStorage if created in web tracker
+    let customIbadahs = [];
+    try {
+        const rawCustom = localStorage.getItem('edumuslim_custom_ibadahs_v1');
+        if (rawCustom) {
+            customIbadahs = JSON.parse(rawCustom);
+        }
+    } catch (e) {
+        console.warn('Custom ibadahs unavailable', e);
+        customIbadahs = [];
+    }
+
+    const container = document.getElementById('sheetContainer');
+    WEEKS_DATA.forEach(w => {
+        const sheet = document.createElement('div');
+        sheet.className = 'page-sheet';
+
+        const customSummaryRows = customIbadahs.map(c => `
+            <tr>
+                <th>${c.icon === '✨' || !c.icon ? '📿' : c.icon} ${c.name}</th>
+                <td>${c.detail}</td>
+            </tr>
+        `).join('');
+
+        const customTrackerRows = customIbadahs.map((c, idx) => `
+            <tr>
+                <td class="col-ibadah">${5 + idx + 1}. ${c.name}</td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+                <td><span class="check-box-print"></span></td>
+            </tr>
+        `).join('');
+
+        sheet.innerHTML = `
+            <div class="sheet-header">
+                <div>
+                    <div style="font-size: 1rem; color: #065f46; font-family: 'Amiri', serif; direction: rtl; margin-bottom: 2px;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                    <div class="sheet-brand">EduMuslim • KUPER (Kurikulum Persiapan Ramadhan)</div>
+                    <div class="sheet-title">Pekan ${w.week}: ${w.theme}</div>
+                    <div class="sheet-phase">${w.phase}</div>
+                </div>
+                <div class="sheet-user-meta">
+                    <div>Nama: <span class="sheet-user-line"></span></div>
+                    <div style="margin-top: 4px;">Tanggal Mulai: <span class="sheet-user-line"></span></div>
+                </div>
+            </div>
+
+            <div class="goal-banner">
+                <strong>Goal Pekan Ini:</strong> ${w.goal}
+            </div>
+
+            <table class="target-summary-table">
+                <tr>
+                    <th>📖 Tilawah</th>
+                    <td>${w.tilawah}</td>
+                </tr>
+                <tr>
+                    <th>🌙 Shalat Malam</th>
+                    <td>${w.malam}</td>
+                </tr>
+                <tr>
+                    <th>🪙 Sedekah</th>
+                    <td>${w.sedekah}</td>
+                </tr>
+                <tr>
+                    <th>🤲 Dzikir Harian</th>
+                    <td>${w.dzikir}</td>
+                </tr>
+                <tr>
+                    <th>🥛 Puasa (Hutang)</th>
+                    <td>${w.puasa}</td>
+                </tr>
+                ${customSummaryRows}
+            </table>
+
+            <table class="tracker-table">
+                <thead>
+                    <tr>
+                        <th style="width: 28%; text-align: left;">Amalan Harian</th>
+                        <th style="width: 10%;">Hari 1</th>
+                        <th style="width: 10%;">Hari 2</th>
+                        <th style="width: 10%;">Hari 3</th>
+                        <th style="width: 10%;">Hari 4</th>
+                        <th style="width: 10%;">Hari 5</th>
+                        <th style="width: 10%;">Hari 6</th>
+                        <th style="width: 10%;">Hari 7</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="col-ibadah">1. Tilawah Al-Qur'an</td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                    </tr>
+                    <tr>
+                        <td class="col-ibadah">2. Shalat Malam / Witir</td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                    </tr>
+                    <tr>
+                        <td class="col-ibadah">3. Sedekah Harian</td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                    </tr>
+                    <tr>
+                        <td class="col-ibadah">4. Dzikir Pagi & Petang</td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                    </tr>
+                    <tr>
+                        <td class="col-ibadah">5. Puasa (${w.puasaTarget > 0 ? 'Target ' + w.puasaTarget + 'x' : 'Stop H-3 s/d H-1'})</td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                        <td><span class="check-box-print"></span></td>
+                    </tr>
+                    ${customTrackerRows}
+                </tbody>
+            </table>
+
+            <div class="advice-box">
+                <strong>Catatan Panduan & Fiqih:</strong> ${w.advice}
+            </div>
+
+            <div class="notes-box">
+                <strong>Catatan & Doa Khusus Pekan Ini:</strong>
+            </div>
+
+            <div class="sheet-footer">
+                <span>EduMuslim (@edumuslimin): Panduan Ibadah Praktis & Berkelanjutan</span>
+                <span>Pekan ${w.week} dari 10 • Simpan lembar ini di tempat yang mudah terlihat</span>
+            </div>
+        `;
+        container.appendChild(sheet);
+    });
+</script>
+
+</body>
+</html>
